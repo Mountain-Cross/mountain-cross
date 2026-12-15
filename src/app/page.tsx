@@ -2,7 +2,7 @@ import Image from "next/image";
 import { EDITION } from "@/lib/evenement";
 
 const sections = [
-  { titre: "Inscription", texte: `Ouverture le ${EDITION.ouvertureInscriptions}. Date limite : ${EDITION.dateLimite}.` },
+  { titre: "Inscription", texte: "Inscription en ligne des coureurs et signature de la décharge." },
   { titre: "Guide du participant", texte: "Règlements, catégories, staging et déroulement de la journée." },
   { titre: "Résultats", texte: "Classements en direct le jour de la course." },
 ];
