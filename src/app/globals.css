@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+/* Couleurs reprises de la maquette (docs/maquette/index.html) */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f4f7fb, #070b14);
+  --card: light-dark(#fff, #0f1626);
+  --ink: light-dark(#0a1220, #eef3fb);
+  --mute: light-dark(#4f5d72, #97a6bd);
+  --line: light-dark(#d6dfeb, #22304a);
+  --blue: #1e8bff;
+  --night: #060a13;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-blue: var(--blue);
+  --color-night: var(--night);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+}

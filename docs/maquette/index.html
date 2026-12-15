@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquette Mountain Cross 2027</title>
+<meta name="claude:search" content="Maquette cliquable de la plateforme du Mountain Cross 2027 : page publique de l'événement, inscription en plusieurs étapes avec catégories, numéros, décharge électronique et autorisation parentale, confirmation avec QR code, accueil des bénévoles, saisie des résultats, LCQ et finales, affichage en direct, portail pilote et administration. Style course sur neige, noir et bleu électrique, données fictives.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fb,#070b14);--card:light-dark(#fff,#0f1626);--ink:light-dark(#0a1220,#eef3fb);--mute:light-dark(#4f5d72,#97a6bd);--line:light-dark(#d6dfeb,#22304a);--blue:#1e8bff;--bink:light-dark(#0a62c9,#5cb0ff);--bsoft:light-dark(#e3f0ff,#0f2645);--night:#060a13;--ok:light-dark(#0f7a43,#43d18a);--oks:light-dark(#e1f5ea,#0d2a1d);--warn:light-dark(#9a5300,#f5ad45);--ws:light-dark(#fff1dc,#2e2008);--bad:light-dark(#b3261e,#ff6b62);--bads:light-dark(#fde6e4,#2f1210)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.cond{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0 0 .4em;text-transform:uppercase}
+h1{font-size:clamp(40px,7vw,64px);font-weight:800;font-style:italic}
+h2{font-size:clamp(28px,4vw,38px);font-weight:800;font-style:italic}
+h3{font-size:22px;font-weight:700}
+a{color:var(--bink)}
+p{margin:0 0 .8em}
+.scroll{overflow-x:auto}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.demo{background:var(--blue);color:#fff;text-align:center;font-size:13px;font-weight:600;padding:4px 10px}
+.top{position:sticky;top:0;z-index:20;background:var(--night);color:#fff;border-bottom:3px solid var(--blue)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:60px}
+.brand img{height:46px;display:block}
+#nav{display:flex;gap:4px;flex:1;scrollbar-width:none}
+#nav a{flex:none;color:#cfd9ea;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+#nav a:hover{color:#fff;background:#13203a}
+#nav a.on{color:#fff;background:var(--blue)}
+#nav .sep{flex:none;width:1px;background:#2a3a58;margin:10px 6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 16px Barlow,sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--blue)}
+.btn.p{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.p:hover{filter:brightness(1.1)}
+.btn.w{background:transparent;color:#fff;border-color:#fff}
+.btn.big{min-height:54px;font-size:18px;padding:12px 24px}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.sec{padding:40px 18px}
+.note{font-size:14px;color:var(--mute)}
+.ph{display:inline-block;font-size:13px;font-weight:600;color:var(--warn);background:var(--ws);border-radius:6px;padding:1px 8px}
+.plate{display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:34px;padding:0 8px;border-radius:7px;background:var(--night);color:#fff;font:800 italic 22px "Barlow Condensed",sans-serif;border:2px solid var(--blue)}
+.plate.lg{min-width:76px;height:58px;font-size:40px}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--bsoft);color:var(--bink)}
+.pill.ok{background:var(--oks);color:var(--ok)}.pill.w{background:var(--ws);color:var(--warn)}.pill.bad{background:var(--bads);color:var(--bad)}
+input,select,textarea{font:16px Barlow,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:none}
+label.f{display:block;font-weight:600;font-size:14px}
+label.f span{display:block;margin-bottom:4px}
+label.f em{font-style:normal;color:var(--mute);font-weight:400}
+.form{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--mute);font-weight:600}
+/* hero */
+.hero{background:var(--night);color:#fff}
+.hero img{display:block;width:100%;max-height:560px;object-fit:cover;object-position:center}
+.facts{background:var(--blue);color:#fff}
+.facts .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:4px 24px;padding:16px 18px}
+.facts b{display:block;font:800 italic 24px "Barlow Condensed",sans-serif;text-transform:uppercase}
+.facts span{font-size:14px;opacity:.9}
+.cta{background:var(--night);color:#fff;padding:22px 0}
+.cta .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.cta p{margin:0;color:#c6d3e8}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.list li:last-child{border:0}
+.disc h3{color:var(--bink)}
+.sched{display:grid;gap:6px}
+.sched div{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:8px 10px;border-radius:8px;background:var(--card);border:1px solid var(--line)}
+.sched .now{border-color:var(--blue);background:var(--bsoft)}
+/* stepper */
+.steps{display:flex;gap:6px;margin:18px 0}
+.steps div{flex:1 1 0;text-align:center;font-size:13px;font-weight:600;color:var(--mute)}
+.steps div:before{content:"";display:block;height:6px;border-radius:3px;background:var(--line);margin-bottom:6px}
+.steps .d{color:var(--ink)}.steps .d:before{background:var(--blue)}
+.steps .c{color:var(--bink)}.steps .c:before{background:var(--blue);box-shadow:0 0 0 3px var(--bsoft)}
+.steps .s{opacity:.5}
+.tile{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.tile.on{border-color:var(--blue);background:var(--bsoft)}
+.tile.x{opacity:.55;cursor:not-allowed}
+.tile .bx{flex:none;width:24px;height:24px;border-radius:6px;border:2px solid var(--mute);display:grid;place-items:center;color:#fff;font-weight:800}
+.tile.on .bx{background:var(--blue);border-color:var(--blue)}
+.tile small{display:block;color:var(--mute);font-size:13px}
+.tile .why{color:var(--bad);font-size:13px;font-weight:600}
+.numgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:5px;max-height:260px;overflow:auto;padding:2px}
+.numgrid button{min-height:40px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 16px "Barlow Condensed",sans-serif;cursor:pointer}
+.numgrid button:disabled{background:transparent;color:var(--mute);text-decoration:line-through;opacity:.5;cursor:not-allowed}
+.numgrid button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.waiver{max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:15px;background:var(--bg)}
+canvas.sig{width:100%;height:160px;border:2px dashed var(--line);border-radius:10px;background:#fff;touch-action:none;display:block}
+.af{color:var(--bink);font-weight:700}.wvh{margin:10px 0 14px;font-size:14px}.wvh th{width:18%;font-size:13px}.waiver{max-height:340px!important}.waiver ol{padding-left:22px}.waiver li{margin-bottom:4px}
+.gsec ul{padding-left:20px;margin:0}.gsec li{margin-bottom:6px}.flags{display:grid;gap:10px}.flag{display:flex;gap:12px;align-items:flex-start}.flag p{margin:0;color:var(--mute)}.fl{flex:none;width:44px;height:30px;border-radius:4px;border:1px solid var(--line);display:grid;place-items:center;font-weight:800;color:#111}
+.msg{padding:12px 14px;border-radius:10px;font-weight:600}
+.msg.ok{background:var(--oks);color:var(--ok)}.msg.w{background:var(--ws);color:var(--warn)}.msg.bad{background:var(--bads);color:var(--bad)}.msg.i{background:var(--bsoft);color:var(--bink)}
+.qr{display:block;background:#fff;border-radius:8px}
+.mail{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.mail header{background:var(--night);color:#fff;padding:10px 14px;font-size:14px}
+.mail div{padding:14px}
+.sms{background:var(--bsoft);border-radius:16px 16px 16px 4px;padding:12px 14px;max-width:360px;font-size:15px}
+/* volunteer */
+.vol{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.vol{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.res button{display:flex;width:100%;gap:10px;align-items:center;text-align:left;padding:10px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;cursor:pointer;min-height:56px}
+.res button:hover,.res button.on{background:var(--bsoft)}
+.res .nm{flex:1;font-weight:600}
+.res .nm small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.checks{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.ck{border:2px solid var(--line);border-radius:12px;padding:14px}
+.ck.ok{border-color:var(--ok);background:var(--oks)}
+.ck h4{margin:0 0 6px;font-size:16px;display:flex;justify-content:space-between;gap:8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto;min-height:40px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Barlow,sans-serif;cursor:pointer;padding:4px 8px}
+.seg button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.offline{background:var(--warn);color:#fff;font-weight:700;padding:10px 14px;border-radius:10px}
+.stat{font:800 italic 40px "Barlow Condensed",sans-serif;line-height:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+.stats .card{padding:14px}
+.stats span{font-size:14px;color:var(--mute)}
+/* official */
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{min-height:40px;padding:6px 12px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Barlow,sans-serif;cursor:pointer}
+.chips button.on{background:var(--night);border-color:var(--blue);color:#fff}
+.race{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.race header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--line)}
+.race header h3{margin:0;font-size:20px}
+.race ol{list-style:none;margin:0;padding:6px 14px}
+.race li{display:flex;align-items:center;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.race li:last-child{border:0}
+.race li .pos{width:26px;font:800 18px "Barlow Condensed",sans-serif;color:var(--mute)}
+.race li .n{flex:1}
+.race footer{padding:10px 14px;display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line)}
+.flow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-weight:700;margin:6px 0 18px}
+.flow span{padding:6px 12px;border-radius:8px;background:var(--line);color:var(--mute)}
+.flow span.d{background:var(--blue);color:#fff}
+.tapgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
+.tap{display:flex;gap:8px;align-items:center;min-height:52px;padding:8px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer;text-align:left}
+.tap:hover{border-color:var(--blue)}
+.order{margin:0;padding:0;list-style:none}
+.order li{display:grid;grid-template-columns:34px 1fr 120px;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}
+.order li input{min-height:38px;padding:6px 8px;font-size:15px}
+/* live */
+.live{background:var(--night);color:#fff;min-height:100vh;padding:24px 0 60px}
+.live .lbl{font:700 16px Barlow,sans-serif;color:#8fb8ef;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.dot{width:12px;height:12px;border-radius:50%;background:#ff3b30;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}}
+.now-card{background:linear-gradient(#0f2140,#0b1628);border:2px solid var(--blue);border-radius:16px;padding:20px}
+.now-card h2{font-size:clamp(34px,6vw,60px);margin:0}
+.lgrid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.lgrid{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+.live .box{background:#0d1526;border:1px solid #22304a;border-radius:14px;padding:16px}
+.live .rr{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #1c2840;font-size:18px}
+.live .rr:last-child{border:0}
+.live .rr b.pos{width:30px;font:800 italic 26px "Barlow Condensed",sans-serif;color:var(--blue)}
+.live .up{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid #1c2840;color:#c6d3e8}
+/* portal */
+.tl{list-style:none;margin:0;padding:0}
+.tl li{position:relative;padding:0 0 14px 30px}
+.tl li:before{content:"";position:absolute;left:6px;top:6px;width:14px;height:14px;border-radius:50%;border:3px solid var(--line);background:var(--card)}
+.tl li.ok:before{background:var(--blue);border-color:var(--blue)}
+.tl li:after{content:"";position:absolute;left:12px;top:22px;bottom:0;width:2px;background:var(--line)}
+.tl li:last-child:after{display:none}
+.tl b{display:block}
+.tl span{color:var(--mute);font-size:14px}
+/* admin */
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:18px}
+.tabs button{flex:none;min-height:44px;padding:8px 14px;border:0;background:none;color:var(--mute);font:600 15px Barlow,sans-serif;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button.on{color:var(--ink);border-color:var(--blue)}
+.sw{width:46px;height:28px;border-radius:99px;border:0;background:var(--line);position:relative;cursor:pointer}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}
+.sw.on{background:var(--blue)}.sw.on:after{left:21px}
+/* modal + toast */
+.ov{position:fixed;inset:0;background:#000a;z-index:50;display:grid;place-items:center;padding:14px}
+.dlg{background:var(--card);border-radius:16px;max-width:760px;width:100%;max-height:92vh;overflow:auto;padding:20px}
+.scan{aspect-ratio:4/3;background:#111;border-radius:12px;display:grid;place-items:center;position:relative;overflow:hidden}
+.scan div{width:55%;aspect-ratio:1;border:4px solid var(--blue);border-radius:14px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;background:var(--night);color:#fff;padding:12px 18px;border-radius:10px;border:2px solid var(--blue);font-weight:600;display:none;max-width:92vw}
+footer.site{background:var(--night);color:#9fb0cc;padding:30px 0;font-size:14px}
+footer.site img{height:60px}
+.role{background:var(--bsoft);color:var(--bink);font-size:14px;font-weight:600;padding:8px 0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.order li{grid-template-columns:30px 1fr}.order li input{grid-column:2}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="demo">Maquette cliquable : toutes les données (pilotes, catégories, résultats) sont fictives</div>
+<header class="top"><div class="wrap">
+<a class="brand" href="#accueil" aria-label="Accueil Mountain Cross"><img src="logo.jpg" alt="Mountain Cross Vallée-Jonction"></a>
+<nav id="nav" class="scroll" aria-label="Écrans de la maquette"></nav>
+</div></header>
+<main id="app"></main>
+<div id="modal"></div>
+<div id="toast" role="status"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const pick=a=>a[Math.floor(rnd()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pad=n=>String(n).padStart(2,'0');
+const hm=m=>`${Math.floor(m/60)}h${pad(m%60)}`;
+const nowT=()=>{const d=new Date();return `${pad(d.getHours())}h${pad(d.getMinutes())}`};
+const $$=n=>n+' $';
+
+/* ---------- Données fictives ---------- */
+const DISC={VTT:'VTT (Quad)',MX:'Motocross',NEIGE:'Motoneige',SXS:'Side by side',R3:'3 roues',KIDS:'Minis pour enfants'};
+const CATS=[
+{id:'vdr',nom:'VTT Débutant Amateur Open Rubber (2x4 Sport)',disc:'VTT',niv:'Débutant',prix:25,max:10,q:2,dir:3,rep:2,fin:10,finB:true},
+{id:'vdv',nom:'VTT Débutant Amateur Vissé (2x4 Sport)',disc:'VTT',niv:'Débutant',prix:25,max:10,q:2,dir:3,rep:2,fin:10,finB:false},
+{id:'vir',nom:'VTT Intermédiaire Open Rubber (2x4 Sport)',disc:'VTT',niv:'Inter',prix:25,max:10,q:2,dir:3,rep:2,fin:10,finB:true},
+{id:'vpr',nom:'VTT Pro Open Rubber (2x4 Sport)',disc:'VTT',niv:'Pro',prix:25,max:8,q:4,dir:2,rep:1,fin:12,finB:true},
+{id:'vpv',nom:'VTT Pro Open Vissé (2x4 Sport)',disc:'VTT',niv:'Pro',prix:25,max:10,q:2,dir:3,rep:2,fin:10,finB:false},
+{id:'vfem',nom:'VTT Femmes Open Rubber',disc:'VTT',niv:null,prix:25,max:10,q:1,dir:5,rep:3,fin:8,finB:false},
+{id:'v4r',nom:'VTT 4x4 Open Rubber',disc:'VTT',niv:null,prix:25,max:10,q:1,dir:5,rep:3,fin:8,finB:false},
+{id:'v4v',nom:'VTT 4x4 Vissé',disc:'VTT',niv:null,prix:25,max:10,q:1,dir:5,rep:3,fin:8,finB:false},
+{id:'v400',nom:'VTT Sport 2x4 Rubber 400 et moins',disc:'VTT',niv:null,prix:25,max:10,q:2,dir:3,rep:2,fin:10,finB:false},
+{id:'mxd',nom:'MX Débutant Open Amateur Vissé',disc:'MX',niv:'Débutant',prix:25,max:10,q:3,dir:2,rep:1,fin:10,finB:true},
+{id:'mxp250',nom:'MX Pro 250 Vissé',disc:'MX',niv:'Pro',grp:'mxp',prix:25,max:10,q:2,dir:4,rep:2,fin:12,finB:false},
+{id:'mxp450',nom:'MX Pro 450 Vissé',disc:'MX',niv:'Pro',grp:'mxp',prix:25,max:10,q:2,dir:4,rep:2,fin:12,finB:false},
+{id:'mni',nom:'Motoneige Inter (700 et moins)',disc:'NEIGE',niv:'Inter',prix:25,max:10,q:2,dir:3,rep:2,fin:10,finB:false},
+{id:'mnp',nom:'Motoneige Pro Sport Open',disc:'NEIGE',niv:'Pro',prix:25,max:10,q:2,dir:3,rep:2,fin:10,finB:false},
+{id:'mvp',nom:'Motoneige Vieux-Pot Open',disc:'NEIGE',niv:null,prix:10,max:10,q:1,dir:5,rep:3,fin:8,finB:false},
+{id:'sxs',nom:'Side by side Open Vissé',disc:'SXS',niv:null,prix:25,max:8,q:1,dir:4,rep:2,fin:8,finB:false},
+{id:'r3',nom:'3 roues for the show',disc:'R3',niv:null,prix:10,max:10,q:1,dir:5,rep:3,fin:8,finB:false},
+{id:'kv',nom:'Minis VTT pour enfants',disc:'KIDS',niv:null,prix:5,max:10,q:1,dir:5,rep:3,fin:10,finB:false},
+{id:'km',nom:'Minis Motoneige pour enfants',disc:'KIDS',niv:null,prix:5,max:10,q:1,dir:5,rep:3,fin:10,finB:false}
+].map(c=>({...c,actif:true,fmt:'auto',seuil:25,bpct:4}));
+const VC={};
+const CB=id=>CATS.find(c=>c.id==id)||VC[id]||(()=>{const m=CATS.filter(c=>c.grp==id);return m.length?(VC[id]={...m[0],id,nom:'MX Pro 250 + 450 (course commune)',grpOf:m.map(c=>c.id)}):undefined})();
+const RK=c=>CB(c)?.grp||c;
+const RKEYS=()=>[...new Set(CATS.filter(c=>c.actif).map(c=>RK(c.id)))];
+const EXC=[['vir','vpv'],['mni','mnp']];
+const why=(a,b)=>a.grp&&a.grp==b.grp?'même course, une seule cylindrée':'même discipline, autre niveau';
+const conflict=(a,b)=>a.id!=b.id&&a.grp&&a.grp==b.grp||a.id!=b.id&&a.disc==b.disc&&a.niv&&b.niv&&a.niv!=b.niv&&!EXC.some(([x,y])=>(a.id==x&&b.id==y)||(a.id==y&&b.id==x));
+
+const PREN=['Maxime','Samuel','Jérémy','Olivier','Félix','William','Gabriel','Mathieu','Kevin','Émile','Jacob','Charles','Vincent','Marc-Antoine','Laurie','Camille','Audrey','Justin','Nicolas','Thomas','Zachary','Simon','Louis','Raphaël','Antoine','Mélanie','Jessica','Pierre-Luc','Dominic','Alex','Rosalie','Tristan'];
+const NOMS=['Gagnon','Roy','Lessard','Vachon','Rodrigue','Cloutier','Giguère','Labbé','Veilleux','Bolduc','Drouin','Grondin','Nadeau','Morin','Fortin','Bisson','Gilbert','Jacques','Doyon','Lapointe','Turcotte','Quirion','Poulin','Bernard','Cliche','Lehoux'];
+const VILLES=['Vallée-Jonction','Saint-Georges','Sainte-Marie','Beauceville','Saint-Joseph-de-Beauce','Lévis','Thetford Mines','Scott','Saint-Elzéar','Québec','Sherbrooke'];
+const CLUBS=['','','','Club VTT Beauce','MX Chaudière','Les Pentes Racing',''];
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z]/g,'');
+const EV=new Date(2027,2,13);
+const ageAt=d=>{const b=new Date(d+'T12:00');let a=EV.getFullYear()-b.getFullYear();if(EV.getMonth()<b.getMonth()||(EV.getMonth()==b.getMonth()&&EV.getDate()<b.getDate()))a--;return a};
+const P=[];
+const taken=c=>new Set(P.flatMap(p=>p.ins.filter(i=>RK(i.c)==RK(c)).map(i=>String(i.n))));
+const freeNums=c=>{const t=taken(c);const r=[];for(let n=0;n<=999;n++)if(!t.has(String(n)))r.push(String(n));return r};
+const NUMOK=v=>/^[A-Z0-9]{1,4}$/.test(v);
+const W={mxp250:4,mxp450:4,vdr:9,vdv:5,vir:9,vpr:26,vpv:7,vfem:5,v4r:4,v4v:3,v400:7,mxd:9,mni:6,mnp:6,mvp:5,sxs:5,r3:3,kv:5,km:4};
+const KID=c=>CB(c).disc=='KIDS';
+const wpick=()=>{const tot=Object.values(W).reduce((a,b)=>a+b,0);let r=rnd()*tot;for(const k in W){r-=W[k];if(r<0)return k}return 'vpr'};
+const mk=(pre,nom,nais)=>{const id='MC27-'+pad(P.length+1).padStart(4,'0');const tel=`418-${200+Math.floor(rnd()*700)}-${1000+Math.floor(rnd()*8999)}`;
+ return {id,pre,nom,nais,ville:pick(VILLES),prov:'QC',tel,mail:`${norm(pre)}.${norm(nom)}@exemple.ca`,urg:pick(PREN)+' '+nom,urgTel:`418-${200+Math.floor(rnd()*700)}-${1000+Math.floor(rnd()*8999)}`,club:pick(CLUBS),comm:rnd()<.3?pick(['Garage Poulin','Sports Beauce','Pneus Lessard','Resto Chez Gilles']):'',ins:[],arr:false,pay:'Non payé',dech:true,dechAt:`2027-0${1+Math.floor(rnd()*2)}-${pad(1+Math.floor(rnd()*27))} ${pad(8+Math.floor(rnd()*13))}:${pad(Math.floor(rnd()*60))}`,ip:`24.37.${Math.floor(rnd()*255)}.${Math.floor(rnd()*255)}`,par:null,parAt:'',parNom:''}};
+const minor=p=>ageAt(p.nais)<18;
+/* pilote vedette du portail */
+{const p=mk('Alexis','Poulin','2010-08-21');p.ins=[{c:'vpr',n:'22'},{c:'mxd',n:'22'}];p.ville='Vallée-Jonction';p.tel='418-555-0142';p.club='Les Pentes Racing';p.comm='Garage Poulin';p.arr=true;p.pay='Payé comptant';p.par=true;p.parNom='Nathalie Poulin';p.parAt='2027-02-04 19:42';P.push(p)}
+for(let i=0;i<125;i++){
+ const c1=wpick();const yr=KID(c1)?2015+Math.floor(rnd()*5):1972+Math.floor(rnd()*40);
+ const p=mk(pick(PREN),pick(NOMS),`${yr}-${pad(1+Math.floor(rnd()*12))}-${pad(1+Math.floor(rnd()*28))}`);
+ const f=freeNums(c1).slice(0,rnd()<.8?100:1000);p.ins.push({c:c1,n:rnd()<.05?pick(['22X','7B','MC1','A12','99K']):pick(f)});
+ if(!KID(c1)&&rnd()<.3){const c2=wpick();if(!KID(c2)&&!p.ins.some(x=>x.c==c2||conflict(CB(x.c),CB(c2)))){p.ins.push({c:c2,n:pick(freeNums(c2).slice(0,150))})}}
+ if(minor(p)){p.par=rnd()<.85;if(p.par){p.parNom='Parent '+p.nom;p.parAt=p.dechAt}}
+ const r=rnd();
+ if(r<.78){p.arr=true;p.pay=rnd()<.9?'Payé comptant':pick(['Exempté','Commandité'])}
+ else if(r<.86){p.arr=true}
+ else if(r<.9){p.dech=false}
+ P.push(p);
+}
+const PB=id=>P.find(p=>p.id==id);
+const num=(p,c)=>p.ins.find(i=>i.c==c||RK(i.c)==c)?.n;
+const okPres=p=>p.arr&&p.pay!='Non payé'&&p.dech&&(!minor(p)||p.par===true);
+const due=p=>p.ins.reduce((s,i)=>s+CB(i.c).prix,0);
+const name=p=>p.pre+' '+p.nom;
+
+/* Horaire */
+const SCH=[];
+{let t=8*60+30;const add=(bloc,l,ref,d=7)=>{SCH.push({h:hm(t),bloc,l,ref});t+=d};
+ const qs=(bloc,c)=>{for(let i=0;i<CB(c).q;i++)add(bloc,`${CB(c).nom} · Qualif ${i+1}`,{c,k:'Q',i})};
+ ['mxd','vdr','vdv','vir'].forEach(c=>qs('Bloc A',c));
+ ['vpr','vpv','vfem','v400','mxp'].forEach(c=>qs('Bloc B',c));
+ ['mni','mnp','mvp','v4r','v4v','sxs','r3'].forEach(c=>qs('Bloc C',c));
+ ['kv','km'].forEach(c=>qs('Petite piste',c));
+ add('Pause','Dîner et entretien de la piste',null,45);
+ ['vpr','mxd','vdr','vir'].forEach(c=>{for(let i=0;i<CB(c).q;i++)add('LCQ',`${CB(c).nom} · LCQ ${i+1}`,{c,k:'L',i},6)});
+ RKEYS().map(CB).forEach(c=>{if(c.finB)add('Finales',`${c.nom} · Finale B`,{c:c.id,k:'F',i:1},8);add('Finales',`${c.nom} · Finale A`,{c:c.id,k:'F',i:0},9)});
+ add('Remise des prix','Remise des prix et bourses',null,30);
+}
+const S={cur:SCH.findIndex(s=>s.ref&&s.ref.c=='vpr'&&s.ref.k=='Q'&&s.ref.i==2),last:null,lastReg:null};
+const LBL=s=>s.ref?`${CB(s.ref.c).nom} · ${glabel(s.ref.k,s.ref.i,s.ref.c)}`:s.l;
+const timeOf=(c,k,i)=>{const n=SCH.findIndex(s=>s.ref&&s.ref.c==c&&s.ref.k==k&&s.ref.i==i);return n<0?'ordre à déterminer':'course '+(n+1)};
+
+/* Journal */
+const LOG=[
+{t:'07h02',u:'Seb (admin)',a:'Ouverture de la journée, édition 2027'},
+{t:'07h31',u:'Julie (bénévole)',a:'Présence confirmée · Alexis Poulin'},
+{t:'07h31',u:'Julie (bénévole)',a:'Paiement confirmé (Payé comptant, 50 $) · Alexis Poulin'},
+{t:'07h48',u:'Marco (bénévole)',a:'Numéro modifié VTT Inter Rubber #17 → #71 · Jacob Roy'},
+{t:'08h20',u:'Steve (officiel)',a:'Motos générées · VTT Pro Rubber (4 qualifications)'}];
+const log=(u,a)=>{LOG.unshift({t:nowT(),u,a});if(V.off)V.pend++};
+
+/* Courses */
+const RACE={};
+const glabel=(k,i,c)=>c&&RACE[c]?.fmt=='heats'?`Heat ${i+1}`:k=='Q'?`Qualif ${i+1}`:k=='L'?`LCQ ${i+1}`:(i==0?'Finale A':'Finale B');
+const FMTL={auto:'Automatique',heats:'2 heats (points)',qualif:'Qualifications, LCQ, finales'};
+const presOf=c=>P.filter(p=>p.ins.some(x=>RK(x.c)==c)&&okPres(p));
+const effFmt=c=>{const cat=CB(c);const f=cat.fmt||'auto';return f!='auto'?f:(presOf(c).length<cat.seuil?'heats':'qualif')};
+const BRS={split:[50,30,20]};
+const paidOf=id=>P.filter(p=>p.pay=='Payé comptant').flatMap(p=>p.ins).filter(i=>i.c==id||RK(i.c)==id).reduce((a,i)=>a+CB(i.c).prix,0);
+const totalPaid=()=>P.filter(p=>p.pay=='Payé comptant').reduce((a,p)=>a+due(p),0);
+const potOf=id=>Math.round(totalPaid()*(CB(id).bpct||0)/100);
+const calcPrize=(id,j)=>j<BRS.split.length?Math.round(potOf(id)*BRS.split[j]/100):0;
+const prize=(id,j)=>{const o=CB(id).bov?.[j];return o!=null&&o!==''?o:calcPrize(id,j)};
+const PTS=j=>j<20?20-j:0;
+const ptsOf=(g,id)=>!g?.res||g.dnf.includes(id)?0:PTS(g.res.indexOf(id));
+function standings(c){const R0=RACE[c];if(!R0)return[];const H=R0.Q;return H[0].r.map(id=>{const p=H.map(g=>ptsOf(g,id));const last=H[H.length-1];return {id,p,t:p.reduce((a,b)=>a+b,0),tb:last.res?(last.dnf.includes(id)?999:last.res.indexOf(id)):999}}).sort((a,b)=>b.t-a.t||a.tb-b.tb)}
+function genHeats(c){const pr=shuffle(presOf(c).map(p=>p.id));RACE[c]={fmt:'heats',Q:[0,1].map(()=>({r:pr.slice(),res:null,tm:{},dnf:[]})),L:[],F:[]};
+ for(let i=SCH.length-1;i>=0;i--){const r=SCH[i].ref;if(r&&r.c==c&&(r.k!='Q'||r.i>1)){SCH.splice(i,1);if(i<S.cur)S.cur--}}
+ if(!SCH.some(s=>s.ref&&s.ref.c==c&&s.ref.i==1)){const p=SCH.findIndex(s=>s.bloc=='Pause');SCH.splice(p+1,0,{h:'',bloc:'Heat 2',l:'',ref:{c,k:'Q',i:1}});if(p+1<=S.cur)S.cur++}}
+function genMotos(c){if(effFmt(c)=='heats')return genHeats(c);const cat=CB(c);const pr=shuffle(P.filter(p=>p.ins.some(x=>RK(x.c)==c)&&okPres(p)).map(p=>p.id));const k=Math.max(cat.q,Math.ceil(pr.length/cat.max))||1;const Q=[...Array(k)].map(()=>({r:[],res:null,tm:{},dnf:[]}));pr.forEach((id,j)=>Q[j%k].r.push(id));RACE[c]={fmt:'qualif',Q,L:[],F:[]}}
+function genLCQ(c){const cat=CB(c),R=RACE[c];R.L=R.Q.map(g=>({r:g.res.slice(cat.dir),res:null,tm:{},dnf:[]}))}
+const alt=(gs,a,b)=>{const o=[];for(let p=a;p<b;p++)gs.forEach(g=>{if(g.res[p])o.push(g.res[p])});return o};
+function genFin(c){const cat=CB(c),R=RACE[c];const A=[...alt(R.Q,0,cat.dir),...alt(R.L,0,cat.rep)].slice(0,cat.fin);R.F=[{r:A,res:null,tm:{},dnf:[]}];if(cat.finB){const B=alt(R.L,cat.rep,99).slice(0,cat.fin);if(B.length)R.F.push({r:B,res:null,tm:{},dnf:[]})}}
+function sync(){for(const c in RACE){const R0=RACE[c];if(R0.fmt=='heats'&&R0.Q[1]&&!R0.Q[1].res){R0.Q[1].wait=!R0.Q[0].res;if(R0.Q[0].res)R0.Q[1].r=R0.Q[0].res.slice()}}}
+const RULE=(c,k,i)=>{const R0=RACE[c];if(R0?.fmt=='heats')return i==0?'Ordre d\'entrée en piste : tirage au sort.':'Choix de grille selon le résultat du Heat 1 : le gagnant choisit en premier.';if(k=='Q')return 'Ordre d\'entrée en piste : tirage au sort.';if(k=='L')return `Choix de grille : le 1er non-qualifié de la Qualif ${i+1} choisit en premier, puis selon l\'ordre d\'arrivée.`;return i==0?'Choix de grille en alternance : 1er Qualif 1, 1er Qualif 2… puis les 2es, puis les repêchés.':'Choix de grille en alternance selon l\'arrivée aux LCQ.'};
+const fillRandom=g=>{g.res=shuffle(g.r);g.dnf=[]};
+genMotos('vpr');fillRandom(RACE.vpr.Q[0]);S.last={c:'vpr',k:'Q',i:0};
+genMotos('vfem');RACE.vfem.Q.forEach(fillRandom);
+CB('mxd').fmt='qualif';genMotos('mxd');RACE.mxd.Q.forEach(fillRandom);genLCQ('mxd');RACE.mxd.L.forEach(fillRandom);genFin('mxd');RACE.mxd.F.forEach(fillRandom);
+
+/* QR illustratif */
+function qr(txt,size=170){let h=7;for(const ch of txt)h=(h*31+ch.charCodeAt(0))>>>0;let s=h%2147483646+1;const r=()=>(s=(s*16807)%2147483647)/2147483647;const N=25;let o='';const fin=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3"/>`;for(let y=0;y<N;y++)for(let x=0;x<N;x++){if((x<8&&y<8)||(x>N-9&&y<8)||(x<8&&y>N-9))continue;if(r()<.47)o+=`M${x} ${y}h1v1h-1z`}return `<svg class="qr" viewBox="-2 -2 ${N+4} ${N+4}" width="${size}" height="${size}" role="img" aria-label="QR code ${esc(txt)}"><rect x="-2" y="-2" width="${N+4}" height="${N+4}" fill="#fff"/><g fill="#000"><path d="${o}"/>${fin(0,0)}${fin(N-7,0)}${fin(0,N-7)}</g></svg>`}
+
+const ORG=`<b class="af">Mountain-Cross Vallée-Jonction</b>`;
+const EVD='33e Mountain Cross, samedi 13 mars 2027, Club de Ski Beauce, Vallée-Jonction (Québec). Courses de VTT, motocross, motoneige, side by side et 3 roues sur neige.';
+const af=v=>`<b class="af">${esc(v||'—')}</b>`;
+const LI=a=>`<ol type="a">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+function WV(d){return `<p style="text-align:center"><b>DÉCHARGE DE RESPONSABILITÉ, RENONCIATION AUX RÉCLAMATIONS, ACCEPTATION DES RISQUES ET CLAUSE D'INDEMNISATION</b><br><span class="note">Formulaire fourni par l'assureur · version v2027-1 · <span class="af">en bleu : rempli automatiquement</span></span></p>
+<table class="wvh"><tbody><tr><th>Nom du participant</th><td>${af(d.pn)}</td><th>Date de naissance</th><td>${af(d.nais)}</td></tr><tr><th>Courriel</th><td>${af(d.mail)}</td><th>Téléphone</th><td>${af(d.tel)}</td></tr>
+${d.minor?`<tr><th>Parent/tuteur</th><td>${af(d.p1)}</td><th>Courriel</th><td>${af(d.m1)}</td></tr><tr><th>Parent/tuteur</th><td>${af(d.p2)}</td><th>Courriel</th><td>${af(d.m2)}</td></tr>`:`<tr><td colspan="4" class="note">Parent/tuteur : sans objet (participant majeur)</td></tr>`}
+<tr><th>Événement</th><td colspan="3">${af(EVD)}</td></tr></tbody></table>
+<p style="text-align:center;font-weight:700">CETTE ENTENTE LIE LÉGALEMENT LES PARTIES. VEUILLEZ CLARIFIER TOUTE QUESTION OU INQUIÉTUDE AVANT DE SIGNER. EN SIGNANT CE DOCUMENT, VOUS RENONCEZ À CERTAINS DROITS LÉGAUX, Y COMPRIS CELUI DE POURSUIVRE. VEUILLEZ LE LIRE ATTENTIVEMENT !</p>
+<p>Cette entente doit être signée par le participant et son parent/tuteur (dans le cas où le participant a moins que l'âge de majorité) avant de participer.</p><p>Le participant comprend et accepte les termes énoncés dans ce document.</p>
+<p><b>PARENT(S)/TUTEUR(S)</b><br>Si le participant a moins que l'âge de majorité, le parent/tuteur du participant reconnaît et accepte ces termes au nom du participant et, dans ce document, les références au participant qui accepte ou reconnaît un risque ou un terme signifient implicitement faire référence au participant et à son parent/tuteur qui accepte ou reconnaît le risque ou le terme au nom du participant.</p>
+<p>En contrepartie totale ou partielle de l'autorisation accordée au Participant de participer à toutes les Activités liées à l'Événement, le(s) parent(s)/tuteur(s) garantissent et acceptent :</p><ol><li>de prendre toute la responsabilité des décisions concernant le participant.</li><li>qu'ils savent et acceptent, en leur nom et en celui du participant, qu'il y a des risques de blessures sévères et de décès en participant, que ce soit comme compétiteur, étudiant, officiel ou bénévole, dans toute forme de sport motorisé et, sans s'y limiter, qu'on lui permette de pénétrer pour quelque raison que ce soit, dans une aire d'accès restreint.</li></ol>
+<p><b>ACTIVITÉS</b><br>Le participant participe volontairement aux sports motorisés et aux activités de ${ORG}. Les activités se définissent ainsi et peuvent inclure, sans s'y limiter : être spectateur, être initié au sport, des instructions, des pratiques, de la formation, des compétitions, des courses, des accompagnements en voiture, des ateliers ou leçons d'orientation ou d'entraînement, des programmes d'entraînement aérobiques et anaérobiques, le sport de course comprenant sans s'y limiter, le karting, la motocyclette, les équipes et les clubs de course, les écoles de pilotage, les installations de sports motorisés, la course sur des pistes ovales, les courses de drag, les associations et les clubs de course et les événements de tournées (collectivement appelés les « activités »).</p>
+<p>${ORG} et ses administrateurs, dirigeants, membres de comité, membres, actionnaires, employés, entrepreneurs, entraîneurs, bénévoles, officiels, participants, agents, commanditaires, propriétaires/opérateurs des installations/courses où ces activités se déroulent, et les représentants (collectivement appelés l'« organisation ») ne sont responsables d'aucune blessure, blessure personnelle, dommage, dommage à la propriété, dépense, perte de revenu ou quelque perte que ce soit subie par un participant durant ou à la suite des activités ou causée par la négligence de l'organisation.</p>
+<p><b>RISQUES</b><br>Les activités comportent des risques et des dangers prévisibles et imprévisibles qu'aucun degré d'attention, de précaution ou d'expertise ne pourrait éliminer y compris, sans s'y limiter, la possibilité de blessures corporelles graves, d'invalidité permanente, de paralysie et de mort. Ces risques incluent :</p>${LI(["Aptitude : agir de façon non sécuritaire ou selon les capacités du participant ou dans des zones désignées","Conseil : conseil négligent concernant les activités","Collisions : collisions avec d'autres coureurs, véhicules, barrières, obstacles, affiches","Contact : contact avec des participants, de l'équipement, ou d'autres personnes ou coureurs, qui pourrait mener à de graves blessures physiques y compris, sans s'y limiter, des commotions et autres blessures à la tête ou de graves blessures à la colonne.","Conduite : la conduite du participant et celle d'autres personnes, y compris toute altercation physique entre participants","Incendie et explosions : incendie, explosions et brûlures","Santé : accomplir des actes physiques exigeants et fatigants; épuisement physique; surmenage; étirement; déshydratation; fatigue; entraînement cardiovasculaire; mouvements rapides et arrêts; manque de forme physique ou de conditionnement; blessure traumatique; foulures et fractures, blessures à la colonne vertébrale, infections bactériennes; éruptions cutanées; et la transmission de maladies transmissibles, y compris des virus de toutes sortes, la COVID-19, des bactéries, parasites ou autres organismes ou toute mutation en découlant","Blessures : des blessures telles que la mort, blessures graves au cou et à la colonne vertébrale qui peuvent paralyser le participant de façon permanente ou causer des dommages au cerveau; blessures graves à pratiquement tous les os, joints, ligaments, muscles, tendons et autres composantes du corps; commotions et autres blessures à la tête y compris mais sans s'y limiter, blessures internes à la tête ou trauma crânien dû à un coup","Environnement : installations défectueuses, dangereuses ou non-sécuritaires; chutes; collisions avec des objets, des coureurs, des véhicules ou des barrières qui font partie de l'événement; et le déplacement vers le lieu de la rencontre et le retour","Sport : les sports motorisés et leurs risques inhérents y compris, sans s'y limiter, les grandes vitesses, surfaces mouillées, intrusions, incendies, explosions, collisions et sorties de route/piste","Utilisation de l'équipement : défaillance mécanique de l'équipement; conception ou fabrication négligente de l'équipement; ou le manquement, par l'organisation, de faire part d'avertissements, de directives, ou d'indications sur la façon d'utiliser l'équipement; le fait de ne pas porter d'équipement sécuritaire ou de protection, ou le fait pour le participant d'utiliser l'équipement sans savoir le faire","Voyage : le déplacement vers le lieu des activités et le retour."])}
+<p style="text-align:right"><b>Le participant accepte les risques physiques inhérents.</b></p>
+<p><b>Négligence.</b> L'organisation peut être négligente, c'est-à-dire manquer à son devoir de prendre les mesures nécessaires pour protéger le participant de risques et de dangers associés à sa participation aux activités.</p><p style="text-align:right"><b>Le participant accepte que l'organisation puisse être négligente.</b></p>
+<p><b>CONDITIONS</b><br>Considérant que l'organisation permet au participant de participer aux activités, le participant accepte :</p>${LI(["De ne pas se fier aux déclarations orales ou écrites faites par l'organisation ou ses agents, que ce soit dans une brochure ou une publicité ou lors d'une conversation personnelle, pour convenir de participer aux activités","Que la condition physique, émotionnelle et mentale du participant est appropriée pour participer aux activités et que le participant (ou le parent/tuteur du participant, s'il est mineur) assume tous les risques liés à la condition mentale et physique du participant","De se conformer aux règlements de participation aux activités","De se conformer aux règlements des lieux ou aux normes de l'équipement, ainsi qu'à toutes les directives ou instructions de l'organisation","Que si le participant estime qu'un risque ou un danger est plus important qu'à l'habitude, le participant évitera de participer","Que l'organisation organise un transport médical d'urgence si elle l'estime nécessaire pour la santé et la sécurité immédiate du participant, et le participant sera financièrement responsable de ce service","Que les risques associés aux activités augmentent lorsque le participant est diminué et le participant ne participera pas s'il est diminué de quelque façon que ce soit","Qu'il est de l'unique responsabilité du participant de déterminer si les activités sont trop difficiles pour le participant. Si le participant commence une activité, le participant reconnaît et accepte la teneur et les conditions de l'activité","Que le Participant soit responsable du choix du matériel du participant, de son équipement, de son équipement de protection et de sécurité et de l'installation sécuritaire de cet équipement","De se retirer et d'avertir l'officiel le plus près si, en tout temps, le participant estime inhabituel le niveau de risque ou de danger ou si le participant estime qu'il a subi des détériorations dans sa forme physique, émotionnelle ou mentale, ou dans ses vêtements ou équipement de protection","Que le participant soit pleinement responsable de toute perte de propriété personnelle quel que soit le coût associé à cette perte","Que cette entente soit interprétée et régie par les lois et les tribunaux de la province ou du territoire où a eu lieu l'activité."])}
+<p><b>CLAUSE DE NON-RESPONSABILITÉ</b><br>Le Participant reconnaît et accepte :</p>${LI(["D'assumer sans réserve tous les risques découlant de, associés ou liés à la participation à l'événement et aux activités et renonce à toute réclamation qu'il pourrait avoir, maintenant ou à l'avenir, contre l'organisation.","D'accepter et d'assumer pleinement tous les risques et possibilités de blessures corporelles, de décès, de dommages matériels, de dépenses et de pertes connexes, y compris la perte de revenus, résultant de sa participation aux activités.","D'indemniser et de dégager à jamais l'organisation de toute responsabilité pour toute réclamation, demande, action, dommage (direct, indirect, spécial et/ou consécutif), perte, action, jugement et frais (y compris les honoraires d'avocat) (collectivement, les « réclamations ») que le participant a ou pourrait avoir à l'avenir, qui pourraient découler, résulter ou être liés à sa participation aux activités, même si ces réclamations ont été causées de quelque manière que ce soit, y compris, mais sans s'y limiter, par négligence, faute grave, sauvetage négligent, omission, imprudence, rupture de contrat et/ou manquement à toute obligation légale de diligence de l'organisation, y compris toute aggravation ou aggravation de blessures causées par un sauvetage négligent.","De fournir une DÉCHARGE ET UNE RENONCIATION COMPLÈTES ET DÉFINITIVES DE RESPONSABILITÉ ET DE TOUTE RÉCLAMATION que le participant a fait, ou pourrait faire à l'avenir, contre toute personne, entité ou organisation associée de quelque manière que ce soit à l'organisation ou à l'événement, y compris les propriétaires et locataires de pistes, les promoteurs, les organismes de sanction, les associations de courses ou toute subdivision de celles-ci, les exploitants de pistes, les commanditaires, les annonceurs, les propriétaires de voitures et autres participants, le personnel de secours, les inspecteurs de l'événement, les assureurs, consultants et autres qui donnent des recommandations, des instructions ou des instructions ou engagent des activités d'évaluation des risques et de contrôle des pertes, concernant l'organisation ou les locaux de l'événement ou de l'événement, ou tout ou plusieurs et leurs administrateurs respectifs, les dirigeants, les employés, les guides, les entrepreneurs, les agents et les représentants (collectivement appelés « les renonciataires ») de tout risque et responsabilité, perte, dommage, blessure ou dépense que le participant peut encourir suite à l'utilisation ou présence dans les installations de l'événement ou participation à une partie ou une présence à quelque titre que ce soit à l'événement, en raison de toute cause, NOTAMMENT LA NÉGLIGENCE, LA NÉGLIGENCE GRAVE, LE BRIS DE CONTRAT OU BRIS DE TOUT DEVOIR STATUTAIRE OU AUTRE, Y COMPRIS TOUTE OBLIGATION DE DILIGENCE EN VERTU DE LA LOI SUR LA RESPONSABILITÉ CIVILE DES OCCUPANTS DE LA PART DES RENONCIATAIRES.","DE NE PAS POURSUIVRE LES RENONCIATAIRES, directement ou indirectement, en raison de la participation du participant à tout aspect de l'événement ; et","De SAUVEGARDER et DÉGAGER de toute responsabilité les RENONCIATAIRES, ainsi que chacun d'eux, de toute dépense de litige, frais juridiques, responsabilité, dommage, indemnité ou coût, de toute forme ou type, qu'ils pourraient encourir en raison de toute réclamation faite contre eux ou l'un d'eux par le participant ou en son nom, ou celui de la succession du participant, que la réclamation soit fondée sur la négligence ou la négligence grave des RENONCIATAIRES ou autrement tel qu'indiqué ci-dessus."])}
+<p><b>DIVISIBILITÉ</b><br>Le participant reconnaît et convient que si une disposition dans la présente entente est déclarée invalide par un tribunal compétent, cette disposition ne sera inefficace qu'à l'étendue de cette invalidité, de l'illégitimité ou de la non-application de la loi afin que le reste de cette disposition et toutes les dispositions restantes soient valides et exécutoires à l'étendue la plus complète permise par la loi applicable.</p>
+<p><b>RECONNAISSANCE</b><br>Le participant reconnaît avoir lu et compris la présente entente, l'avoir signée volontairement et que la présente entente engage sa responsabilité, celle de ses héritiers, conjoint, enfants, parents, tuteurs, proches parents, exécuteurs testamentaires, administrateurs et représentants légaux ou personnels. Il reconnaît également qu'en signant la présente entente, il renonce à tout recours contre l'organisation sur la base de toute réclamation dont il s'est dégagé.</p>
+<p><b>JE SIGNE CE DOCUMENT VOLONTAIREMENT ET SANS CONTRAINTE</b></p>
+<p><b>Version en ligne</b><br>En tapant votre nom, la date ci-dessous et en cochant le bouton « J'accepte », vous acceptez être lié par tout ce qui est contenu dans cette entente.</p>`}
+const wvReg=()=>({pn:R.p.pre+' '+R.p.nom,nais:R.p.nais,mail:R.p.mail,tel:R.p.tel,minor:rMinor(),p1:R.par.nom,m1:R.par.mail,p2:R.par.nom2,m2:R.par.mail2});
+const wvP=p=>({pn:name(p),nais:p.nais,mail:p.mail,tel:p.tel,minor:minor(p),p1:p.pi?.nom||p.parNom||'Parent '+p.nom,m1:p.pi?.mail||'parent@exemple.ca',p2:p.pi?.nom2,m2:p.pi?.mail2});
+const TODAY=()=>new Date().toLocaleDateString('fr-CA');
+const ACKS=[['read','J\'ai lu l\'entente au complet.'],['risk','Le participant accepte les risques physiques inhérents.'],['neg','J\'ai lu et j\'accepte la section « Négligence » de l\'entente.'],['acc','J\'ACCEPTE d\'être lié par tout ce qui est contenu dans cette entente.']];
+const ackTiles=(o,a)=>ACKS.map(([k,l])=>`<button class="tile${o[k]?' on':''}" data-a="${a}" data-v="${k}"><span class="bx">${o[k]?'✓':''}</span><span>${l}</span></button>`).join('');
+
+
+/* ---------- État d'interface ---------- */
+const blankReg=()=>({st:0,p:{pre:'Émile',nom:'Bolduc',nais:'2010-05-04',ville:'Sainte-Marie',prov:'QC',tel:'418-555-0199',mail:'emile.bolduc@exemple.ca',urg:'Isabelle Bolduc',urgTel:'418-555-0198',club:'',comm:''},cats:[],nums:{},tryv:{},read:false,acc:false,sn:'',sig:null,par:{nom:'Isabelle Bolduc',tel:'418-555-0198',mail:'isabelle.bolduc@exemple.ca'},conf:'les deux'});
+let R=blankReg();
+const V={q:'',sel:null,off:false,pend:0};
+const O={c:'vpr'};let E=null;
+const RS={c:'mxd'};
+const PO={in:false};
+const AD={t:'cat',lf:''};
+const PS={read:false,acc:false,sig:null,done:false,sn:'Isabelle Bolduc'};
+
+/* ---------- Navigation ---------- */
+const NAV=[['accueil','Accueil'],['guide','Guide'],['inscription',"S'inscrire"],['direct','En direct'],['resultats','Résultats'],['pilote','Portail pilote'],null,['benevole','Bénévole'],['officiel','Officiel'],['admin','Admin']];
+const nav=h=>$('#nav').innerHTML=NAV.map(x=>x?`<a href="#${x[0]}" class="${x[0]==h||(h=='confirmation'&&x[0]=='inscription')||(h=='signature-parent'&&x[0]=='inscription')?'on':''}">${x[1]}</a>`:'<span class="sep"></span>').join('');
+const role=t=>`<div class="role"><div class="wrap">${t}</div></div>`;
+const plate=(n,lg)=>`<span class="plate${lg?' lg':''}">${n}</span>`;
+
+/* ---------- Accueil ---------- */
+function home(){
+ const byD=Object.keys(DISC).map(d=>({d,c:CATS.filter(c=>c.disc==d&&c.actif)})).filter(x=>x.c.length);
+ const blocs=[...new Set(SCH.map(s=>s.bloc))].map(b=>({b,h:SCH.find(s=>s.bloc==b).h,n:SCH.filter(s=>s.bloc==b).length}));
+ return `<section class="hero"><h1 style="position:absolute;left:-9999px">Mountain Cross 2027</h1><img src="poster.jpg" alt="Affiche Mountain Cross 2027 : samedi 13 mars 2027, Club Ski Beauce, Motocross, Quad, 3 roues, Ski-Doo et Vieux Ski-Doo"></section>
+ <section class="facts"><div class="wrap">
+  <div><span>Date</span><b>Samedi 13 mars 2027</b></div>
+  <div><span>Lieu</span><b>Club de Ski Beauce</b><span>Vallée-Jonction (Québec)</span></div>
+  <div><span>Fin des inscriptions</span><b>12 mars 2027</b></div>
+  <div><span>Frais de compétition</span><b>Sur place, comptant</b></div>
+ </div></section>
+ <section class="cta"><div class="wrap"><div><h2 style="margin:0">33e édition · Sois de la légende</h2><p>Inscris-toi en ligne, signe ta décharge et reçois ton QR code. Tu paies sur place le matin de la course.</p></div>
+ <div class="row"><a class="btn p big" href="#inscription">S'inscrire comme pilote</a><a class="btn w big" href="#direct">Suivre en direct</a></div></div></section>
+ <section class="wrap sec"><h2>Catégories et frais de compétition</h2><p class="note">Classes officielles 2027. Prix et paramètres de course (qualifs, LCQ, finales) encore provisoires.</p>
+ <div class="grid g3">${byD.map(x=>`<div class="card disc"><h3>${DISC[x.d]}</h3><ul class="list">${x.c.map(c=>`<li><span>${c.nom}</span><b>${$$(c.prix)}</b></li>`).join('')}</ul></div>`).join('')}
+ <div class="card"><h3>Règles d'inscription</h3><ul class="list">
+  <li>Plusieurs disciplines permises (ex. MX + VTT, VTT + Motoneige).</li>
+  <li>Dans une même discipline, un seul niveau (pas MX Débutant + MX Pro).</li>
+  <li>Exception : VTT Intermédiaire Open Rubber + VTT Pro Open Vissé sont compatibles.</li>
+  <li>Exception : Motoneige Inter (700 et moins) + Motoneige Pro Sport Open sont compatibles.</li>
+  <li>VTT Sport 2x4 Rubber 400 et moins est ouverte à tous les niveaux.</li>
+  <li>Numéro unique par catégorie, premier inscrit premier servi.</li>
+  <li>MX Pro 250 et 450 courent ensemble, avec un classement pour chaque cylindrée.</li></ul></div></div></section>
+ <section class="wrap sec" style="padding-top:0"><div class="grid g2">
+  <div class="card"><h3>Admission au site</h3><p class="note">Perçue à l'entrée du site, à titre informatif seulement.</p><ul class="list"><li><span>Adulte</span><b>25 $</b></li><li><span>Enfant (6 à 12 ans)</span><b>5 $</b></li><li><span>0 à 5 ans</span><b>Gratuit</b></li><li><span>Pit Pass</span><b>5 $</b></li></ul></div>
+  <div class="card"><h3>Horaire de la journée</h3><p class="note">Ordre des courses provisoire, modifiable par l'administrateur.</p><div class="sched">${blocs.map((b,k)=>`<div><b>${k+1}</b><span>${b.b}${b.n>1?` · ${b.n} courses`:''}</span></div>`).join('')}</div><p style="margin-top:12px"><a href="#direct">Voir l'horaire détaillé en direct</a></p></div>
+ </div></section>
+ <section class="wrap sec" style="padding-top:0"><div class="grid g2">
+  <div class="card"><h3>Guide du participant</h3><p>Pré-inscription obligatoire, aucune inscription le matin même. Présence, paiement et décharge entre 6 h 30 et 9 h. Pit meeting obligatoire. Casque et lunettes obligatoires.</p><p>Numéros, drapeaux, pit riding, catégories, pointage et bourses : tout est dans le guide.</p><a class="btn p" href="#guide">Lire le guide du participant</a></div>
+  <div class="card"><h3>Archives</h3><ul class="list"><li><span>32e édition · 2026</span><a href="#resultats">Résultats</a></li><li><span>31e édition · 2025</span><a href="#resultats">Résultats</a></li><li><span>30e édition · 2024</span><a href="#resultats">Résultats</a></li></ul></div>
+ </div></section>
+ <footer class="site"><div class="wrap row" style="justify-content:space-between"><img src="logo.jpg" alt="Mountain Cross"><span>Vitesse. Passion. Adrénaline. · Club de Ski Beauce, Vallée-Jonction</span></div></footer>`}
+
+/* ---------- Inscription ---------- */
+const STEPS=['Pilote','Catégories','Numéros','Décharge','Parent','Confirmation'];
+const rMinor=()=>R.p.nais&&ageAt(R.p.nais)<18;
+function fld(path,label,type='text',opt){const v=path.split('.').reduce((o,k)=>o?.[k],{R,PS})??'';return `<label class="f"><span>${label}${opt?' <em>(optionnel)</em>':''}</span><input type="${type}" data-f="${path}" value="${esc(v)}"></label>`}
+function reg(){
+ const st=R.st,mi=rMinor();
+ const steps=`<div class="steps">${STEPS.map((s,i)=>`<div class="${i<st?'d':i==st?'c':''}${i==4&&!mi?' s':''}">${s}</div>`).join('')}</div>`;
+ let body='',ok=true;
+ if(st==0){const a=R.p.nais?ageAt(R.p.nais):null;
+  body=`<h3>Informations du pilote</h3><div class="form">${fld('R.p.pre','Prénom')}${fld('R.p.nom','Nom')}${fld('R.p.nais','Date de naissance','date')}${fld('R.p.ville','Ville')}
+  <label class="f"><span>Province</span><select data-f="R.p.prov">${['QC','ON','NB','Autre'].map(x=>`<option ${R.p.prov==x?'selected':''}>${x}</option>`).join('')}</select></label>
+  ${fld('R.p.tel','Téléphone','tel')}${fld('R.p.mail','Courriel','email')}${fld('R.p.urg',"Contact d'urgence")}${fld('R.p.urgTel',"Téléphone d'urgence",'tel')}${fld('R.p.club','Club','text',1)}${fld('R.p.comm','Commanditaire','text',1)}</div>
+  ${a!=null?`<p class="msg ${a<18?'w':'i'}" style="margin-top:14px">${a<18?`Pilote mineur (${a} ans le 13 mars 2027) : une autorisation parentale signée sera requise.`:`Pilote majeur (${a} ans le 13 mars 2027).`}</p>`:''}
+  <p class="note">Âge calculé au jour de l'événement, majorité à 18 ans <span class="ph">règle à confirmer</span></p>`;
+  ok=['pre','nom','nais','ville','tel','mail','urg','urgTel'].every(k=>R.p[k]);
+ }
+ if(st==1){const sel=R.cats.map(CB);
+  body=`<h3>Choisis tes catégories</h3><p class="note">Plusieurs disciplines possibles, un seul niveau par discipline.</p>
+  ${Object.keys(DISC).map(d=>`<h4 style="margin:18px 0 8px">${DISC[d]}</h4><div class="grid g3">${CATS.filter(c=>c.disc==d&&c.actif).map(c=>{const on=R.cats.includes(c.id);const cf=sel.find(s=>conflict(s,c));
+   return `<button class="tile${on?' on':''}${cf?' x':''}" data-a="cat" data-v="${c.id}" ${cf?'aria-disabled="true"':''}><span class="bx">${on?'✓':''}</span><span><b>${c.nom}</b><small>${c.niv?'Niveau '+c.niv:'Ouverte à tous les niveaux'} · ${$$(c.prix)}</small>${cf?`<span class="why">Incompatible avec ${cf.nom} (${why(c,cf)})</span>`:''}</span></button>`}).join('')}</div>`).join('')}
+  <p class="msg i" style="margin-top:16px">Total des frais : <b>${$$(R.cats.reduce((s,c)=>s+CB(c).prix,0))}</b>, payable sur place en argent comptant.</p>`;
+  ok=R.cats.length>0;
+ }
+ if(st==2){
+  body=`<h3>Choisis tes numéros</h3><p class="note">Un numéro ne peut être utilisé qu'une fois par catégorie. Le même numéro peut servir dans des disciplines différentes.</p>
+  ${R.cats.map(c=>{const t=taken(c),fr=freeNums(c),cur=R.nums[c],tv=R.tryv[c],rg=R.rg?.[c]||0;
+   const near=n=>/^\d+$/.test(n)?fr.filter(x=>Math.abs(x-n)<6).slice(0,5):[];
+   return `<div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${CB(c).nom}</h3>${cur?plate(esc(cur)):'<span class="pill w">Aucun numéro</span>'}</div>
+   <div class="row" style="margin:12px 0"><button class="btn p" data-a="auto" data-v="${c}">Attribuer automatiquement (#${fr[0]})</button></div>
+   <div class="row" style="margin:12px 0"><label class="f" style="flex:1 1 200px"><span>Ou numéro personnalisé <em>(1 à 4 caractères, chiffres et lettres, ex. 22X)</em></span><input maxlength="4" autocapitalize="characters" data-try="${c}" value="${esc(tv?.n??'')}" style="text-transform:uppercase"></label><button class="btn" data-a="try" data-v="${c}" style="align-self:end">Vérifier</button></div>
+   ${tv?`<p class="msg ${tv.ok?'ok':'bad'}">${tv.bad?'Format refusé : 1 à 4 caractères, chiffres et lettres seulement.':tv.ok?`Le #${esc(tv.n)} est libre et t'est réservé.`:`Le #${esc(tv.n)} est déjà pris en ${CB(c).nom}. Numéros libres : ${(near(tv.n).length?near(tv.n):fr.slice(0,5)).join(', ')}.`}</p>`:''}
+   <details><summary>Voir les numéros libres par plage</summary>
+   <div class="seg" style="margin:10px 0">${[...Array(10)].map((_,k)=>`<button class="${rg==k?'on':''}" data-a="rg" data-v="${c}:${k}">${k*100}-${k*100+99}</button>`).join('')}</div>
+   <div class="numgrid">${[...Array(100)].map((_,i)=>{const n=String(rg*100+i);return `<button data-a="num" data-v="${c}:${n}" ${t.has(n)?'disabled title="Déjà pris"':''} class="${cur==n?'on':''}">${n}</button>`}).join('')}</div></details></div>`}).join('')}
+  <p class="note">Attribution automatique de 0 à 999, premier inscrit premier servi. Numéro personnalisé permis jusqu'à 4 caractères, unique dans la catégorie. Les zéros au début sont conservés : 007 et 7 sont deux numéros différents.</p>`;
+  ok=R.cats.every(c=>R.nums[c]);
+ }
+ if(st==3){
+  body=`<h3>Décharge de responsabilité</h3><p class="note">Texte intégral du formulaire de l'assureur, rempli automatiquement avec tes informations.</p><div class="waiver">${WV(wvReg())}</div>
+  <div class="grid" style="margin:14px 0;gap:8px">${ackTiles(R,'tg')}</div>
+  <div class="form">${fld('R.sn','Nom du participant (tape ton nom complet)')}<label class="f"><span>Date</span><input value="${TODAY()}" readonly></label></div>
+  <p style="margin:12px 0 4px;font-weight:600">Signature <em class="note">(optionnelle, en plus du nom tapé)</em></p><canvas class="sig" id="sig"></canvas><button class="btn sm" data-a="clrsig" style="margin-top:6px">Effacer</button>
+  ${rMinor()?'<p class="msg w" style="margin-top:12px">Participant mineur : le parent ou tuteur devra aussi accepter l\'entente (étape suivante).</p>':''}
+  <p class="note" style="margin-top:10px">Seront enregistrés : version v2027-1 du formulaire de l'assureur, nom tapé, cases cochées, date, heure et adresse IP. Une copie PDF du formulaire, remplie, est archivée et envoyée par courriel.</p>`;
+  ok=ACKS.every(([k])=>R[k])&&R.sn;
+ }
+ if(st==4){
+  body=mi?`<h3>Autorisation parentale</h3><p class="msg w">${esc(R.p.pre)} aura ${ageAt(R.p.nais)} ans le jour de la course. Un parent ou tuteur doit lire la décharge et la signer.</p>
+  <div class="form" style="margin-top:14px">${fld('R.par.nom','Nom du parent ou tuteur')}${fld('R.par.tel','Téléphone','tel')}${fld('R.par.mail','Courriel','email')}${fld('R.par.nom2','Nom du 2e parent ou tuteur','text',1)}${fld('R.par.mail2','Courriel du 2e parent','email',1)}</div>
+  <p class="note" style="margin-top:12px">Le parent reçoit un lien par courriel et SMS. L'inscription reste « En attente d'autorisation » tant qu'il n'a pas signé, et le pilote ne peut pas être confirmé le matin de la course.</p>`
+  :`<h3>Autorisation parentale</h3><p class="msg ok">Non requise : le pilote est majeur.</p>`;
+  ok=!mi||(R.par.nom&&R.par.tel&&R.par.mail);
+ }
+ if(st==5){const tot=R.cats.reduce((s,c)=>s+CB(c).prix,0);
+  body=`<h3>Résumé</h3><table class="stack"><thead><tr><th>Catégorie</th><th>Numéro</th><th>Frais</th></tr></thead><tbody>${R.cats.map(c=>`<tr><td>${CB(c).nom}</td><td>${plate(R.nums[c])}</td><td>${$$(CB(c).prix)}</td></tr>`).join('')}<tr><td><b>Total à payer sur place (comptant)</b></td><td></td><td><b>${$$(tot)}</b></td></tr></tbody></table>
+  <p style="margin:16px 0 6px;font-weight:600">Recevoir ma confirmation par</p><div class="seg">${['courriel','SMS','les deux'].map(x=>`<button class="${R.conf==x?'on':''}" data-a="conf" data-v="${x}">${x[0].toUpperCase()+x.slice(1)}</button>`).join('')}</div>
+  ${mi?`<p class="msg w" style="margin-top:14px">Une demande d'autorisation sera envoyée à ${esc(R.par.nom)}. Le jour de la course, le mineur doit être accompagné d'un adulte.</p>`:''}
+  <div style="margin-top:14px"><button class="tile${R.guide?' on':''}" data-a="tg" data-v="guide"><span class="bx">${R.guide?'✓':''}</span><span>J'ai lu le <a href="#guide">guide du participant</a> et je m'engage à le respecter, moi et mes accompagnateurs.<small>Aucun remboursement après la pratique. Aucune substitution de pilote.</small></span></button></div>`;
+ }
+ return `${role('Public · Formulaire d\'inscription pilote')}<section class="wrap sec" style="max-width:900px"><h2>Inscription pilote</h2>${steps}<div class="card">${body}</div>
+ <div class="row" style="justify-content:space-between;margin-top:16px">${st>0?'<button class="btn" data-a="prev">Retour</button>':'<span></span>'}
+ ${st<5?`<button class="btn p big" data-a="next" ${ok?'':'disabled'}>Continuer</button>`:`<button class="btn p big" data-a="submit" ${R.guide?'':'disabled'}>Confirmer mon inscription</button>`}</div>
+ ${st<5&&!ok?'<p class="note" style="text-align:right">Complète cette étape pour continuer.</p>':''}</section>`}
+
+function confirmation(){const p=PB(S.lastReg)||P[0];const mi=minor(p);const cats=p.ins.map(i=>`${CB(i.c).nom} #${i.n}`).join(', ');
+ return `${role('Public · Après l\'inscription')}<section class="wrap sec"><div class="grid g2">
+ <div class="card" style="text-align:center"><span class="pill ok">Inscription reçue</span><h2 style="margin-top:10px">Merci ${esc(p.pre)}!</h2>
+  <div style="display:flex;justify-content:center;margin:14px 0">${qr(p.id,200)}</div><p class="note">QR code personnel ${p.id} (image illustrative). Présente-le à l'accueil des pilotes.</p>
+  <div class="row" style="justify-content:center">${p.ins.map(i=>`<span>${plate(i.n,1)}<br><small>${CB(i.c).nom}</small></span>`).join('')}</div>
+  <p class="msg i" style="margin-top:14px">À payer sur place, en argent comptant : <b>${$$(due(p))}</b></p>
+  ${mi&&p.par!==true?`<p class="msg w">En attente de l'autorisation parentale. <a href="#signature-parent">Voir la page reçue par le parent</a></p>`:''}</div>
+ <div class="grid" style="align-content:start"><h3>Ce que le pilote reçoit</h3>
+  <div class="mail"><header>De : Mountain Cross &lt;inscriptions@…&gt; · Objet : Ton inscription au 33e Mountain Cross</header><div>
+  <p>Bonjour ${esc(p.pre)},</p><p>Ton inscription est confirmée en <b>${esc(cats)}</b>.</p><p>Montant à payer sur place (comptant) : <b>${$$(due(p))}</b>.</p>
+  <p>Samedi 13 mars 2027, Club de Ski Beauce, Vallée-Jonction. Présente-toi entre 6 h 30 et 9 h pour confirmer ta présence et payer. Pit meeting obligatoire. Entrée au site : 25 $, pilotes aussi. Numéro bien visible d'environ 6 po, couleur contrastante. Relis le <a href="#guide">guide du participant</a>.</p><p>Ton QR code est joint : présente-le à ton arrivée.</p></div></div>
+  <div class="sms">Mountain Cross 2027 : inscription reçue, ${esc(p.pre)}. ${esc(cats)}. À payer sur place : ${due(p)} $ comptant. QR : mc27.ca/q/${p.id} <span class="ph">lien fictif</span></div>
+  <a class="btn" href="#pilote">Ouvrir le portail pilote</a></div></div></section>`}
+
+function parentSign(){const p=PB(S.lastReg)||P[P.length-1];
+ if(PS.done)return `${role('Courriel reçu par le parent')}<section class="wrap sec" style="max-width:760px"><div class="card"><p class="msg ok">Autorisation signée. Merci!</p><h3 style="margin-top:14px">Preuve enregistrée</h3><table><tbody>
+  ${[['Pilote',name(p)],['Signataire',PS.sn],['Date',new Date().toLocaleDateString('fr-CA')],['Heure',nowT()],['Adresse IP','24.37.118.52 (exemple)'],['Courriel',R.par.mail||'parent@exemple.ca'],['Téléphone',R.par.tel||'418-555-0198'],['Version de la décharge','v2027-1']].map(r=>`<tr><th>${r[0]}</th><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>
+  <p style="margin-top:14px"><a class="btn" href="#benevole">Voir côté bénévole</a></p></div></section>`;
+ return `${role('Page ouverte par le parent depuis le lien reçu')}<section class="wrap sec" style="max-width:760px"><h2>Autorisation parentale</h2><p>Vous avez reçu cette demande parce que <b>${esc(name(p))}</b> (${ageAt(p.nais)} ans le jour de la course) s'est inscrit au 33e Mountain Cross.</p>
+ <div class="card"><div class="waiver">${WV(wvP(p))}</div>
+ <div class="grid" style="margin:14px 0;gap:8px">${ackTiles(PS,'ptg')}</div>
+ <div class="form">${fld('PS.sn','Nom du parent/tuteur (tapez votre nom complet)')}<label class="f"><span>Date</span><input value="${TODAY()}" readonly></label></div><p style="margin:12px 0 4px;font-weight:600">Signature <em class="note">(optionnelle)</em></p><canvas class="sig" id="sig"></canvas>
+ <div class="row" style="margin-top:12px;justify-content:space-between"><button class="btn sm" data-a="clrsig">Effacer</button><button class="btn p big" data-a="psign" ${ACKS.every(([k])=>PS[k])&&PS.sn?'':'disabled'}>Signer l'autorisation</button></div></div></section>`}
+
+
+const GUIDE=[
+['generaux','Règles générales',`<ul><li>Chaque participant doit obligatoirement signer la décharge de responsabilité. Mountain Cross de Vallée-Jonction est dégagé de toute poursuite et n'est en aucun cas responsable de tout dommage corporel ou mécanique.</li><li>Il est strictement défendu d'entrer sur la piste une fois le départ donné. Disqualification automatique.</li><li>La consommation de drogue et d'alcool est formellement interdite pour les coureurs.</li><li>Le coureur et son équipe doivent ramasser tous les déchets laissés autour de leurs installations.</li><li>Le port du casque et d'une visière ou de lunettes est obligatoire. Assurez-vous d'être bien protégés et de porter les vêtements et équipements adéquats à votre sécurité.</li><li><b>Pit meeting obligatoire pour tous les coureurs.</b></li><li>Chaque véhicule doit être en état d'embarquer sur la piste : freins fonctionnels et aucun bris pouvant mettre en danger la sécurité. Les officiels se réservent le droit de disqualifier un pilote s'ils jugent que son équipement ou son véhicule est non sécuritaire.</li><li>Pour des questions de sécurité, les officiels se réservent le droit de limiter le nombre de coureurs dans chacune des catégories.</li><li>Tout coureur qui a l'intention de se retirer de la course doit signaler son intention en levant le bras, continuer le tracé en évitant la ligne de course et sortir par la sortie de piste aménagée. En aucun cas il ne doit zigzaguer, traverser la piste ou se positionner de façon dangereuse.</li><li>Aucune substitution de pilote n'est permise. L'inscription est obligatoire pour tous.</li><li>Aucun remboursement d'inscription après la pratique d'un pilote.</li><li>Toutes les décisions prises par les officiels sont définitives.</li><li>Le non-respect d'un officiel, d'un bénévole ou d'un membre de l'organisation engendrera la disqualification automatique du pilote. Si les gestes sont posés par un accompagnateur, c'est le pilote qui subira les conséquences.</li><li>Chaque pilote est responsable de ses accompagnateurs, et ces derniers doivent respecter les règlements sous peine de disqualification du pilote qu'ils accompagnent.</li></ul>`],
+['inscriptions','Inscriptions',`<ul><li><b>Aucune inscription le matin même.</b> Seules les pré-inscriptions sont acceptées.</li><li>Présentez-vous <b>entre 6 h 30 et 9 h</b> pour confirmer votre présence, payer votre inscription et signer la décharge de responsabilité.</li><li>Avec la pré-inscription par Internet, vous assurez votre place et pouvez réserver votre numéro. Le nombre d'inscriptions pourrait être limité pour des raisons de sécurité.</li><li>Les mineurs doivent être accompagnés d'un adulte pour signer la décharge.</li><li>Aucune inscription retardataire. Soyez à l'heure.</li></ul><table><tbody><tr><th>Entrée au site</th><td>25 $ (pour les pilotes aussi)</td></tr><tr><th>Inscription</th><td>25 $ (argent seulement)</td></tr><tr><th>Vieux-pot et 3 roues</th><td>10 $</td></tr><tr><th>Minis</th><td>5 $</td></tr></tbody></table>`],
+['numero','Numéro',`<ul><li>Un seul numéro doit être affiché sur un véhicule. Le bon numéro.</li><li>De bonne dimension, environ 6 po de hauteur, en couleur contrastante.</li><li><b>Pas de numéro visible = pas de résultat !</b></li><li>Si votre numéro est utilisé par un pilote de la même catégorie inscrit avant vous, vous devrez modifier votre numéro. Apportez le matériel nécessaire pour le modifier de façon visible.</li></ul><div class="grid g3"><div class="card"><h3>VTT</h3><p>Plaques avant et arrière obligatoires. Les numéros sur les ailes sont de l'esthétique et ne remplacent pas les plaques. L'idéal : une plaque sur tige transversale installée à l'arrière du siège.</p></div><div class="card"><h3>Moto</h3><p>Utiliser les « number plates » d'origine. Afficher le numéro sur tous les côtés.</p></div><div class="card"><h3>Motoneige</h3><p>Numéro sur le pare-brise, une plaque sur le pare-chocs avant, sur les côtés du capot et une plaque sur le pare-chocs arrière.</p></div></div>`],
+['drapeaux','Drapeaux',`<div class="flags">${[['#1a9c46','Vert','La course est bonne et officielle.'],['#f2c200','Jaune','Un ou plusieurs pilotes en difficulté. Aucun dépassement, conservez votre position. Pénalité de 3 positions pour les pilotes fautifs.'],['#d62a20','Rouge','Arrêt de la course. Ralentissez immédiatement, roulez en première vitesse jusqu\'au départ et éteignez votre véhicule. Plus de la moitié effectuée : pas de reprise, les positions du tour précédent le drapeau rouge comptent. Moins de la moitié, avec un tour complet officiel : file indienne selon le dernier passage, et reprise quand la piste est libre et que officiels et paramédicaux sont en poste.'],['#111','Noir','Disqualification.'],['#1e6fe0','Bleu','Des pilotes plus rapides s\'apprêtent à vous doubler.'],['x','X','La moitié de la course est effectuée.'],['#fff','Blanc','Dernier tour.'],['chk','Quadrillé','Fin de la course. Chaque pilote doit passer le drapeau quadrillé pour être classé, sinon il est considéré comme non terminé (DNF).']].map(([c,n,t])=>`<div class="flag"><span class="fl" style="${c=='chk'?'background:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/14px 14px':c=='x'?'background:#fff':`background:${c}`}">${c=='x'?'✕':''}</span><div><b>${n}</b><p>${t}</p></div></div>`).join('')}</div>`],
+['staging','Staging et choix de grille',`<ul><li><b>Heat 1</b> : l'ordre d'entrée en piste est déterminé par tirage au sort.</li><li><b>Heat 2</b> : l'ordre de choix est dicté par le résultat du Heat 1. Le gagnant du Heat 1 obtient le 1er choix de grille, suivi du 2e, du 3e, et ainsi de suite.</li><li><b>Qualification directe en finale</b> : les 2 (ou 3) premiers de chaque manche vont directement en finale. Leur choix de grille suit leur position d'arrivée : les 1ers choisissent en premier, puis les 2es, etc.</li><li><b>Consolation (LCQ)</b> : les pilotes terminant à partir de la 4e position (ou 3e selon le format) vont en consolation. Le premier non-qualifié direct obtient le 1er choix de grille, suivi des suivants selon l'ordre d'arrivée.</li></ul><h4 style="margin:14px 0 6px">Ordre de choix de grille en finale (exemple : 3 qualifiés directs, 2 qualifs)</h4><ol><li>1er de la Qualif 1</li><li>1er de la Qualif 2</li><li>2e de la Qualif 1</li><li>2e de la Qualif 2</li><li>3e de la Qualif 1</li><li>3e de la Qualif 2</li></ol>`],
+['pit','Pit riding',`<ul><li>Il est interdit de circuler avec son véhicule de course à d'autres fins que se rendre au départ et retourner à son véhicule.</li><li>Circuler en 1re vitesse et à petite vitesse.</li><li>Aucun show ne sera toléré.</li><li>Tout comportement nuisible sur le site, dans la rue ou dans le stationnement entraînera la disqualification du pilote.</li><li>Si un accompagnateur est pris en défaut, c'est le pilote qui sera disqualifié.</li></ul>`],
+['categories','Catégories',`<div class="grid g2">${[
+['Motocross amateur','Cylindrée open. Niveau : débutant, junior, vet-junior. Pneus : vis de type glace (vis non réglementées).'],
+['Motocross pro','Groupe 2F : 125 cc 2T et 250 cc 4T. Groupe 450 : 250 cc 2T et 450 cc 4T. Un seul départ, les deux groupes dans la même course, classement séparé. Le coureur s\'inscrit selon le cc de sa moto et ne peut pas payer pour les deux groupes. Niveau : intermédiaire et pro. Pneus : vis de type glace.'],
+['Motoneige Inter','701 cc et moins. Modèles 1990 à début 2010 selon le fabricant (sentier et montagne acceptés). Évaluation cas par cas possible le matin des courses. Cramponnés non réglementés.'],
+['Motoneige Sport Open','Cylindrée open, toutes modifications acceptées. Longueur de chenille libre, crampons non réglementés. Certaines motoneiges Inter acceptées. Châssis récents : Polaris Rush / Axys 2011 et +, Bombardier REV 2003 et +, Arctic Cat Twin Spar / Procross / Proclimb 2007 à 2018, Yamaha Apex 2006 et + / SR Viper / Sidewinder 2014 à 2018, toutes motoneiges de course 600RR, 600RS et 600R.'],
+['Motoneige Vieux-pot « for the show »','440 cc et moins (aucun 3 cylindres, 1 cylindre récent accepté). Modèles 1990 et moins. 3 tours de pratique et une course amicale, sans résultats officiels. Bourses de participation pigées au hasard et une bourse au plus showman ou showgirl. Un pilote par véhicule. Un vieux-pot ne peut pas faire la classe Motoneige Inter.'],
+['3 roues « for the show »','Cylindrée open, 3 roues seulement. Pneus non réglementés. 3 tours de pratique et une course amicale, sans résultats officiels. Bourses pigées au hasard et une bourse au plus showman ou showgirl. Un pilote par véhicule. Killswitch fortement suggéré.'],
+['VTT amateur rubber','2x4 sport, cylindrée open. Débutant et junior (un débutant ne peut pas être aussi intermédiaire ou pro). Aucune vis, 100 % rubber. Killswitch fortement suggéré.'],
+['VTT amateur vissé','2x4 sport, cylindrée open. Débutant et junior. Vis à glace, style non réglementé. Killswitch fortement suggéré.'],
+['VTT Inter rubber','2x4 sport. Intermédiaire seulement (ne peut pas être débutant ou pro). Aucune vis, 100 % rubber.'],
+['VTT Pro rubber','2x4 sport. Pro. Aucune vis, 100 % rubber.'],
+['VTT Pro vissé','2x4 sport. Pro ou intermédiaire. Vis à glace, style non réglementé.'],
+['VTT Femme rubber','2x4 sport. Tous niveaux : la pilote peut aussi faire VTT amateur, Inter ou Pro. Aucune vis, 100 % rubber.'],
+['4x4','Cylindrée open. Classement séparé possible selon le type de pneus (vissés ou rubber), avec un minimum de 3 participants par type.'],
+['Side by side','Type sport seulement, aucun modèle utilitaire. Largeur minimum 60 po. Vis à glace ou rubber. Classement séparé possible selon les pneus, minimum 3 participants.'],
+['Minis','VTT et Ski-Doo modèles pour enfants seulement, sur un circuit indépendant. Pratiques et courses amicales en petits groupes. Aucun parent ne peut conduire pour l\'enfant, chaque enfant est accompagné d\'un adulte. Course sans pointage, médaille de participation pour tous. Casque, visière ou lunettes obligatoires.']
+].map(([n,t])=>`<div class="card"><h3>${n}</h3><p>${t}</p></div>`).join('')}</div>`],
+['pointage','Pointage et bourses',`<ul><li>Les 20 premiers pilotes reçoivent des points (1 à 20).</li><li>En cas d'égalité, le résultat du Heat 2 est prépondérant.</li><li>Bourses : 3 premiers de chaque catégorie.</li><li>Médailles : Minis seulement.</li><li>Remise des bourses au 3e étage du chalet de ski, avec podium et animateur.</li></ul>`]];
+function guide(){return `${role('Public · Guide du participant 2027')}<section class="wrap sec" style="max-width:980px"><h2>Guide du participant</h2>
+<p>À lire avant de t'inscrire. En confirmant ton inscription, tu t'engages à respecter ces règles, toi et tes accompagnateurs.</p>
+<nav class="scroll row" style="flex-wrap:nowrap;margin:14px 0 22px">${GUIDE.map(g=>`<a class="btn sm" style="flex:none" href="#guide" data-a="gjump" data-v="${g[0]}">${g[1]}</a>`).join('')}</nav>
+${GUIDE.map(g=>`<div class="card gsec" id="g-${g[0]}" style="margin-bottom:16px"><h3>${g[1]}</h3>${g[2]}</div>`).join('')}
+<div class="row"><a class="btn p big" href="#inscription">S'inscrire</a><button class="btn" data-a="toast" data-v="Le guide en PDF se télécharge ici.">Version PDF</button></div></section>`}
+
+/* ---------- Bénévole ---------- */
+function matches(){const q=norm(V.q),d=V.q.replace(/\D/g,'');if(!V.q)return P.filter(p=>!okPres(p)).slice(0,12);
+ return P.filter(p=>norm(name(p)).includes(q)||norm(p.mail).includes(q)||(d&&(p.tel.replace(/\D/g,'').includes(d)||p.ins.some(i=>String(i.n)==d)))||p.ins.some(i=>String(i.n)==V.q.trim().toUpperCase())).slice(0,15)}
+const vres=()=>matches().map(p=>`<button data-a="sel" data-v="${p.id}" class="${V.sel==p.id?'on':''}"><span class="nm">${esc(name(p))}<small>${p.ins.map(i=>CB(i.c).nom+' #'+i.n).join(' · ')}</small></span>${okPres(p)?'<span class="pill ok">Confirmé</span>':minor(p)&&!p.par?'<span class="pill bad">Autorisation</span>':'<span class="pill w">À valider</span>'}</button>`).join('')||'<p class="note" style="padding:10px">Aucun pilote trouvé.</p>';
+function pcard(){const p=PB(V.sel);if(!p)return `<div class="card"><h3>Dossier pilote</h3><p class="note">Recherche un pilote ou scanne son QR code pour ouvrir son dossier.</p></div>`;
+ const mi=minor(p),miss=[!p.arr&&'arrivée',p.pay=='Non payé'&&'paiement',!p.dech&&'décharge',mi&&p.par!==true&&'autorisation parentale'].filter(Boolean);
+ return `<div class="card"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2 style="margin:0">${esc(name(p))}</h2><p class="note" style="margin:0">${p.id} · ${ageAt(p.nais)} ans · ${esc(p.ville)} · ${p.tel}</p></div>${mi?'<span class="pill w">Mineur</span>':''}</div>
+ <div class="row" style="margin:12px 0">${p.ins.map(i=>`<span>${plate(i.n)} ${CB(i.c).nom}</span>`).join('')}</div>
+ ${miss.length?`<p class="msg w">Pas encore confirmé. Il manque : ${miss.join(', ')}.</p>`:`<p class="msg ok">Présence confirmée. Le pilote sera inclus dans la génération des motos.</p>`}
+ <div class="checks" style="margin-top:12px">
+ <div class="ck ${p.arr?'ok':''}"><h4>1. Présent sur le site ${p.arr?'✓':''}</h4><button class="btn ${p.arr?'':'p'}" data-a="arr" style="width:100%">${p.arr?'Annuler l\'arrivée':'Confirmer l\'arrivée'}</button></div>
+ <div class="ck ${p.pay!='Non payé'?'ok':''}"><h4>2. Paiement <span>${$$(due(p))}</span></h4><div class="seg">${['Non payé','Payé comptant','Exempté','Commandité'].map(x=>`<button class="${p.pay==x?'on':''}" data-a="pay" data-v="${x}">${x}</button>`).join('')}</div></div>
+ <div class="ck ${p.dech?'ok':''}"><h4>3. Décharge ${p.dech?'✓':''}</h4>${p.dech?`<p class="note" style="margin:0 0 8px">Acceptée en ligne le ${p.dechAt} · formulaire de l'assureur v2027-1 · IP ${p.ip}</p><button class="btn sm" data-a="vwaiv">Voir la décharge remplie</button>`:`<p class="note">Non signée.</p><button class="btn sm p" data-a="dsign">Faire signer sur la tablette</button>`}</div>
+ <div class="ck ${!mi||p.par===true?'ok':''}"><h4>4. Autorisation parentale ${!mi||p.par===true?'✓':''}</h4>${!mi?'<p class="note" style="margin:0">Non requise (majeur).</p>':p.par===true?`<p class="note" style="margin:0">Signée par ${esc(p.parNom)} le ${p.parAt}.</p>`:`<p class="note">En attente de signature du parent.</p><div class="row"><button class="btn sm" data-a="resend">Renvoyer le lien</button><button class="btn sm p" data-a="psite">Parent sur place : signer</button></div>`}</div>
+ </div>
+ <details style="margin-top:12px"><summary>Contact d'urgence et infos</summary><p class="note" style="margin-top:8px">${esc(p.urg)} · ${p.urgTel}<br>${esc(p.mail)}${p.club?'<br>Club : '+esc(p.club):''}${p.comm?'<br>Commanditaire : '+esc(p.comm):''}</p></details></div>`}
+function vol(){const tot=P.length,ok=P.filter(okPres).length;
+ const per=CATS.map(c=>{const ps=P.filter(p=>p.ins.some(i=>i.c==c.id));return {c,n:ps.length,ok:ps.filter(okPres).length}});
+ return `${role('Connectée : Julie · Bénévole inscription (ne peut pas modifier les résultats)')}<section class="wrap sec">
+ ${V.off?`<p class="offline">Hors ligne · ${V.pend} modification(s) enregistrée(s) sur la tablette, synchronisation au retour du réseau.</p>`:''}
+ <div class="row" style="justify-content:space-between;margin-bottom:14px"><h2 style="margin:0">Accueil des pilotes</h2><button class="btn sm" data-a="off">${V.off?'Simuler le retour du réseau':'Simuler une perte de réseau'}</button></div>
+ <div class="stats" style="margin-bottom:16px"><div class="card"><div class="stat">${tot}</div><span>inscrits</span></div><div class="card"><div class="stat" style="color:var(--ok)">${ok}</div><span>confirmés</span></div><div class="card"><div class="stat" style="color:var(--warn)">${tot-ok}</div><span>à valider</span></div><div class="card"><div class="stat">${$$(P.filter(p=>p.pay=='Payé comptant').reduce((s,p)=>s+due(p),0))}</div><span>reçus en comptant</span></div></div>
+ <div class="vol"><div class="card" style="padding:0"><div style="padding:14px;display:grid;gap:10px"><button class="btn p big" data-a="scan">Scanner un QR code</button><input id="vq" placeholder="Nom, téléphone, courriel ou numéro" value="${esc(V.q)}" aria-label="Rechercher un pilote"></div><div class="res" id="vres">${vres()}</div></div>
+ <div id="pcard">${pcard()}</div></div>
+ <h3 style="margin-top:28px">Présences par catégorie</h3><div class="card scroll"><table><thead><tr><th>Catégorie</th><th>Inscrits</th><th>Confirmés</th><th></th></tr></thead><tbody>${per.map(x=>`<tr><td>${x.c.nom}</td><td>${x.n}</td><td>${x.ok}</td><td style="width:35%"><div style="height:10px;border-radius:5px;background:var(--line)"><div style="height:10px;border-radius:5px;background:var(--blue);width:${x.n?x.ok/x.n*100:0}%"></div></div></td></tr>`).join('')}</tbody></table></div></section>`}
+
+/* ---------- Officiel ---------- */
+function rows(c,g,k){const cat=CB(c);const list=g.res||g.r;return list.map((id,j)=>{const p=PB(id);let tag='';
+ if(g.res){const dnf=g.dnf.includes(id);if(dnf)tag='<span class="pill bad">DNF</span>';else if(RACE[c]?.fmt=='heats')tag=`<span class="pill ${PTS(j)?'ok':''}">${PTS(j)} pts</span>`;else if(k=='Q')tag=j<cat.dir?'<span class="pill ok">Qualifié</span>':'<span class="pill w">LCQ</span>';else if(k=='L')tag=j<cat.rep?'<span class="pill ok">Repêché</span>':`<span class="pill">${cat.finB?'Finale B':'Éliminé'}</span>`}
+ return `<li><span class="pos">${g.res?j+1:g.wait?'':`<small title="Choix de grille">G${j+1}</small>`}</span>${plate(num(p,c))}<span class="n">${esc(name(p))}${CB(c).grpOf?` <small class="note">${CB(p.ins.find(i=>RK(i.c)==c).c).nom.replace(' Vissé','')}</small>`:''}${g.tm[id]?` <small class="note">${esc(g.tm[id])}</small>`:''}</span>${tag}</li>`}).join('')}
+function raceCard(c,k,i,g,canEdit=true){return `<div class="race"><header><h3>${glabel(k,i,c)}</h3><span class="note">${timeOf(c,k,i)} · ${g.r.length} pilotes</span></header>${g.res?'':`<p class="note" style="padding:8px 14px 0;margin:0">${g.wait?'Grille établie après le Heat 1 (le gagnant choisit en premier).':RULE(c,k,i)}</p>`}<ol>${rows(c,g,k)}</ol>
+ ${canEdit?`<footer>${g.res?`<span class="pill ok">Résultats saisis</span><button class="btn sm" data-a="entry" data-v="${k}:${i}">Corriger</button>`:`<button class="btn sm p" data-a="entry" data-v="${k}:${i}">Saisir les résultats</button><button class="btn sm" data-a="rand" data-v="${k}:${i}">Démo : remplir</button>`}</footer>`:''}</div>`}
+function off(){const c=O.c,cat=CB(c),R0=RACE[c];
+ const ins=P.filter(p=>p.ins.some(i=>RK(i.c)==c)),pres=ins.filter(okPres);
+ const cur=SCH[S.cur],nx=SCH[S.cur+1];
+ let body='';
+ const ef=R0?R0.fmt:effFmt(c);
+ const fl=ef=='heats'?[['Heats générés',!!R0],['Heat 1',R0?.Q[0].res],['Heat 2',R0?.Q[1]?.res],['Classement',R0&&R0.Q.every(g=>g.res)]]:[['Motos',!!R0],['Qualifications',R0&&R0.Q.every(g=>g.res)],['LCQ',R0&&R0.L.length&&R0.L.every(g=>g.res)],['Finales',R0&&R0.F.length&&R0.F.every(g=>g.res)]];
+ const fmtBox=`<div class="card" style="margin-bottom:16px"><h3>Format de course</h3><div class="seg">${Object.keys(FMTL).map(f=>`<button class="${(cat.fmt||'auto')==f?'on':''}" data-a="fmt" data-v="${f}" ${R0?'disabled':''}>${FMTL[f]}</button>`).join('')}</div>
+  <p class="note" style="margin-top:8px">${(cat.fmt||'auto')=='auto'?`Automatique : moins de ${cat.seuil} présents → 2 heats; ${cat.seuil} ou plus → qualifications. `:'Choix manuel. '}Avec ${pres.length} présents, format retenu : <b>${FMTL[ef]}</b>.${R0?' Réinitialise la catégorie pour changer de format.':''}</p>
+  ${(cat.fmt||'auto')=='auto'&&!R0?`<label class="f" style="max-width:260px"><span>Seuil (nombre de présents)</span><input type="number" min="1" id="seuil" value="${cat.seuil}"></label>`:''}</div>`;
+ if(!R0&&ef=='heats'){body=fmtBox+`<div class="card"><h3>Générer les heats</h3><p><b>${ins.length}</b> inscrits, <b>${pres.length}</b> présents confirmés. 2 heats avec tous les présents, même grille. Points aux 20 premiers de chaque heat (1er = 20 pts … 20e = 1 pt). Égalité : le Heat 2 l'emporte.</p><button class="btn p big" data-a="gen" ${pres.length?'':'disabled'}>Générer les heats</button></div>`}
+ else if(!R0){const k=Math.max(cat.q,Math.ceil(pres.length/cat.max));
+  body=fmtBox+`<div class="card"><h3>Générer les motos</h3><p><b>${ins.length}</b> inscrits, <b>${pres.length}</b> présents confirmés. Seuls les présents sont utilisés.</p><p>Paramètres : maximum ${cat.max} pilotes par moto, ${cat.q} qualification(s) minimum → <b>${k} qualification(s)</b> d'environ ${Math.ceil(pres.length/k)} pilotes, répartition automatique.</p><button class="btn p big" data-a="gen" ${pres.length?'':'disabled'}>Générer les motos</button></div>`}
+ else if(R0.fmt=='heats'){const done=R0.Q.every(g=>g.res);body=fmtBox+`<div class="grid g2">${R0.Q.map((g,i)=>raceCard(c,'Q',i,g)).join('')}</div>
+  ${done?`<div class="card" style="margin-top:18px"><h3>Classement final</h3>${stTable(c,standings(c),cat.grpOf)}</div><p class="msg ok" style="margin-top:12px">Classement calculé et publié. <a href="#resultats">Voir les résultats</a></p>`:''}
+  <p style="margin-top:20px"><button class="btn sm" data-a="reset">Démo : réinitialiser cette catégorie</button></p>`}
+ else{const qd=R0.Q.every(g=>g.res),ld=R0.L.length&&R0.L.every(g=>g.res);
+  body=fmtBox+`<h3>Qualifications</h3><p class="note">${cat.dir} qualifié(s) direct(s) par qualification. Les autres passent au LCQ de leur propre groupe.</p><div class="grid g3">${R0.Q.map((g,i)=>raceCard(c,'Q',i,g)).join('')}</div>
+  ${qd&&!R0.L.length?`<p style="margin:18px 0"><button class="btn p big" data-a="glcq">Générer les LCQ</button> <span class="note">Qualif 1 → LCQ 1, Qualif 2 → LCQ 2… les groupes ne sont jamais mélangés.</span></p>`:''}
+  ${R0.L.length?`<h3 style="margin-top:24px">LCQ (consolations)</h3><p class="note">${cat.rep} repêché(s) par LCQ vers la finale.${cat.finB?' Les autres vont en Finale B.':''}</p><div class="grid g3">${R0.L.map((g,i)=>raceCard(c,'L',i,g)).join('')}</div>`:''}
+  ${ld&&!R0.F.length?`<p style="margin:18px 0"><button class="btn p big" data-a="gfin">Générer les finales</button></p>`:''}
+  ${R0.F.length?`<h3 style="margin-top:24px">Finales</h3><div class="grid g2">${R0.F.map((g,i)=>raceCard(c,'F',i,g)).join('')}</div>`:''}
+  ${R0.F.length&&R0.F.every(g=>g.res)?`<p class="msg ok" style="margin-top:16px">Classement final calculé et publié. <a href="#resultats">Voir les résultats</a></p>`:''}
+  <p style="margin-top:20px"><button class="btn sm" data-a="reset">Démo : réinitialiser cette catégorie</button></p>`}
+ return `${role('Connecté : Steve · Officiel de course')}<section class="wrap sec">
+ <div class="card" style="margin-bottom:18px;border-color:var(--blue)"><div class="row" style="justify-content:space-between"><div><span class="pill">Course en cours</span> <b>${cur?esc(LBL(cur)):'Journée terminée'}</b><br><span class="note">Suivante : ${nx?esc(LBL(nx)):'aucune'}</span></div><button class="btn p" data-a="advance">Lancer la course suivante</button></div></div>
+ <h2>Gestion des courses</h2><div class="chips" style="margin-bottom:14px">${RKEYS().map(CB).map(x=>`<button class="${x.id==c?'on':''}" data-a="ocat" data-v="${x.id}">${x.nom}</button>`).join('')}</div>
+ <div class="flow">${fl.map(f=>`<span class="${f[1]?'d':''}">${f[0]}</span>`).join('›')}</div>${body}</section>`}
+function stTable(c,st,grpOf){const R0=RACE[c];return (grpOf||[c]).map(sc=>{const rows=st.filter(x=>!grpOf||PB(x.id).ins.some(i=>i.c==sc));return `${grpOf?`<h4 style="margin:14px 0 6px">${CB(sc).nom}</h4>`:''}<div class="scroll"><table><thead><tr><th>Rang</th><th>No</th><th>Pilote</th>${R0.Q.map((_,i)=>`<th>Heat ${i+1}</th>`).join('')}<th>Total</th><th>Bourse</th></tr></thead><tbody>${rows.map((x,j)=>{const p=PB(x.id);return `<tr><td><b>${j+1}</b></td><td>${plate(num(p,c))}</td><td>${esc(name(p))}</td>${x.p.map(v=>`<td>${v}</td>`).join('')}<td><b>${x.t}</b></td><td>${prize(grpOf?sc:c,j)?$$(prize(grpOf?sc:c,j)):''}</td></tr>`}).join('')}</tbody></table></div>`}).join('')}
+function entryModal(){const g=RACE[E.c][E.k][E.i],rem=g.r.filter(id=>!E.o.includes(id));
+ return `<div class="ov"><div class="dlg"><h3>${CB(E.c).nom} · ${glabel(E.k,E.i,E.c)}</h3><p class="note">Touchez les pilotes dans l'ordre d'arrivée. Temps et commentaires optionnels.</p>
+ <div class="tapgrid">${rem.map(id=>{const p=PB(id);return `<button class="tap" data-a="tap" data-v="${id}">${plate(num(p,E.c))}<span>${esc(name(p))}</span></button>`}).join('')||'<p class="msg ok">Tous les pilotes sont classés.</p>'}</div>
+ <ol class="order">${E.o.map((id,j)=>{const p=PB(id);return `<li><b class="cond" style="font-size:22px">${j+1}</b><span>${plate(num(p,E.c))} ${esc(name(p))}</span><input data-f="E.tm.${id}" placeholder="Temps" value="${esc(E.tm[id]||'')}"></li>`}).join('')}</ol>
+ <textarea data-f="E.com" placeholder="Commentaires (optionnel)" style="margin-top:10px">${esc(E.com||'')}</textarea>
+ <div class="row" style="justify-content:space-between;margin-top:14px"><div class="row"><button class="btn sm" data-a="undo" ${E.o.length?'':'disabled'}>Annuler le dernier</button><button class="btn sm" data-a="close">Fermer</button></div><button class="btn p" data-a="save">${rem.length&&E.o.length?`Valider (${rem.length} DNF)`:'Valider les résultats'}</button></div></div></div>`}
+
+/* ---------- Direct ---------- */
+function live(){const cur=SCH[S.cur],nx=SCH[S.cur+1],up=SCH.slice(S.cur+2,S.cur+8);
+ const riders=s=>{if(!s?.ref)return'';const R0=RACE[s.ref.c];const g=R0?.[s.ref.k]?.[s.ref.i];if(!g)return '<p style="color:#8fb8ef">Les pilotes seront affichés dès la génération des motos.</p>';if(g.wait)return '<p style="color:#8fb8ef">Grille établie dès la fin du Heat 1.</p>';return `<p style="color:#8fb8ef;margin:0 0 6px">${RULE(s.ref.c,s.ref.k,s.ref.i)}</p>`+g.r.map((id,j)=>{const p=PB(id);return `<div class="rr"><b class="pos" title="Choix de grille">G${j+1}</b>${plate(num(p,s.ref.c))}<span>${esc(name(p))}</span></div>`}).join('')};
+ let lastR='';if(S.last){const {c,k,i}=S.last;const g=RACE[c]?.[k]?.[i];if(g?.res)lastR=`<div class="box"><div class="lbl">Derniers résultats · ${CB(c).nom} · ${glabel(k,i,c)}</div>${g.res.slice(0,6).map((id,j)=>{const p=PB(id);return `<div class="rr"><b class="pos">${j+1}</b>${plate(num(p,c))}<span>${esc(name(p))}</span></div>`}).join('')}</div>`}
+ return `<section class="live"><div class="wrap"><div class="row" style="justify-content:space-between;margin-bottom:16px"><img src="logo.jpg" alt="Mountain Cross" style="height:64px"><span class="lbl"><span class="dot"></span>En direct · mis à jour en temps réel</span></div>
+ <div class="lgrid"><div class="grid" style="align-content:start">
+  <div class="now-card"><div class="lbl">Course en cours</div><h2>${cur?esc(LBL(cur)):'Journée terminée'}</h2><div style="margin-top:12px">${riders(cur)}</div></div>
+  <div class="box"><div class="lbl">Prochaine course</div><h3 style="font-size:28px">${nx?esc(LBL(nx)):'Aucune'}</h3></div></div>
+ <div class="grid" style="align-content:start">${lastR}<div class="box"><div class="lbl">Horaire à venir</div>${up.map((s,k)=>`<div class="up"><b>${S.cur+3+k}</b><span>${esc(LBL(s))}</span></div>`).join('')}</div>
+ <a class="btn w" href="#resultats">Résultats et classements</a></div></div></div></section>`}
+
+/* ---------- Résultats ---------- */
+function results(){const c=RS.c,R0=RACE[c],cat=CB(c);let body='';
+ if(!R0)body='<p class="note">Aucun résultat publié pour cette catégorie.</p>';
+ else if(R0.fmt=='heats'){const done=R0.Q.every(g=>g.res);body=`<div class="card" style="margin-bottom:16px"><h3>${done?'Classement final':'Classement après le Heat 1'}</h3><p class="note">Format 2 heats : points aux 20 premiers de chaque heat, égalité départagée par le Heat 2.</p>${R0.Q[0].res?stTable(c,standings(c),cat.grpOf):''}</div><div class="grid g2">${R0.Q.map((g,i)=>g.res?raceCard(c,'Q',i,g,false):'').join('')}</div>`}
+ else{const fin=R0.F.length&&R0.F.every(g=>g.res);const rank=fin?R0.F.flatMap(g=>g.res):[];
+  body=`${fin?`<div class="grid g2" style="margin-bottom:16px">${(cat.grpOf||[c]).map(sc=>`<div class="card"><h3>Classement final${cat.grpOf?' · '+CB(sc).nom:''}</h3><table><thead><tr><th>Rang</th><th>No</th><th>Pilote</th><th>Ville</th><th>Bourse</th></tr></thead><tbody>${rank.filter(id=>!cat.grpOf||PB(id).ins.some(i=>i.c==sc)).map((id,j)=>{const p=PB(id);return `<tr><td><b>${j+1}</b></td><td>${plate(num(p,c))}</td><td>${esc(name(p))}</td><td>${esc(p.ville)}</td><td>${prize(cat.grpOf?sc:c,j)?$$(prize(cat.grpOf?sc:c,j)):''}</td></tr>`}).join('')}</tbody></table></div>`).join('')}</div>`:''}
+  <div class="grid g3">${['F','L','Q'].flatMap(k=>R0[k].map((g,i)=>g.res?raceCard(c,k,i,g,false):'')).join('')}</div>`}
+ return `${role('Public · Lecture seulement')}<section class="wrap sec"><h2>Résultats 2027</h2><div class="chips" style="margin-bottom:16px">${RKEYS().map(CB).map(x=>`<button class="${x.id==c?'on':''}" data-a="rcat" data-v="${x.id}">${x.nom}${RACE[x.id]?' •':''}</button>`).join('')}</div>${body}
+ <h2 style="margin-top:36px">Archives</h2><div class="grid g3">${[['2026','32e édition','214 pilotes'],['2025','31e édition','198 pilotes'],['2024','30e édition','187 pilotes']].map(a=>`<div class="card"><h3>Mountain Cross ${a[0]}</h3><p class="note">${a[1]} · ${a[2]} (fictif)</p><button class="btn sm" data-a="toast" data-v="Les résultats archivés ${a[0]} s'ouvriraient ici.">Voir les résultats</button></div>`).join('')}</div></section>`}
+
+/* ---------- Portail pilote ---------- */
+function path(pid,c){const R0=RACE[c];const out=[{l:'Inscription',v:'Confirmée',ok:1}];const p=PB(pid);out.push({l:'Présence',v:okPres(p)?'Confirmée à l\'accueil':'À confirmer à l\'accueil',ok:okPres(p)});
+ if(!R0){out.push({l:'Qualification',v:'Les motos seront générées le matin de la course'});return out}
+ if(R0.fmt=='heats'){const st=standings(c),k=st.findIndex(x=>x.id==pid);R0.Q.forEach((g,i)=>{const pos=g.res?g.res.indexOf(pid)+1:0;out.push({l:`Heat ${i+1}`,v:pos?(g.dnf.includes(pid)?'DNF · 0 pt':`${pos}e · ${PTS(pos-1)} pts`):`À venir · ${timeOf(c,'Q',i)}`,ok:!!pos})});const done=R0.Q.every(g=>g.res);if(k>=0&&R0.Q[0].res)out.push({l:done?'Classement final':'Classement provisoire',v:`${k+1}e · ${st[k].t} pts`,ok:done});return out}
+ const cat=CB(c);let qi=R0.Q.findIndex(g=>g.r.includes(pid));
+ if(qi<0){out.push({l:'Qualification',v:'Non inscrit aux motos'});return out}
+ const qg=R0.Q[qi],qp=qg.res?qg.res.indexOf(pid)+1:0;
+ out.push({l:`Qualif ${qi+1}`,v:qp?`${qp}e · ${qp<=cat.dir?'qualifié direct pour la finale':'passe au LCQ '+(qi+1)}`:`À venir · ${timeOf(c,'Q',qi)}`,ok:!!qp});
+ if(qp>cat.dir||!qp){const lg=R0.L[qi];const lp=lg?.res?lg.res.indexOf(pid)+1:0;out.push({l:`LCQ ${qi+1}`,v:!qp?'Selon le résultat de la qualif':lp?`${lp}e · ${lp<=cat.rep?'repêché':'non repêché'}`:`À venir · ${timeOf(c,'L',qi)}`,ok:!!lp})}
+ const fi=R0.F.findIndex(g=>g.r.includes(pid));if(fi>=0){const fg=R0.F[fi],fp=fg.res?fg.res.indexOf(pid)+1:0;out.push({l:glabel('F',fi),v:fp?fp+'e':'À venir · '+timeOf(c,'F',fi),ok:!!fp});if(fp)out.push({l:'Classement final',v:(fi==0?fp:R0.F[0].r.length+fp)+'e',ok:1})}else out.push({l:'Finale',v:'À déterminer',ok:0});
+ return out}
+function portal(){
+ if(!PO.in)return `${role('Portail pilote · connexion sans mot de passe')}<section class="wrap sec" style="max-width:520px"><div class="card"><h2>Mon portail</h2><p>Entre ton courriel ou ton téléphone. Tu recevras un lien de connexion.</p><label class="f"><span>Courriel ou téléphone</span><input value="alexis.poulin@exemple.ca"></label><button class="btn p big" data-a="login" style="width:100%;margin-top:12px">Recevoir mon lien</button><p class="note" style="margin-top:10px">Pour la maquette, le bouton ouvre directement le portail d'Alexis Poulin.</p></div></section>`;
+ const p=P[0];
+ return `${role('Portail pilote · Alexis Poulin')}<section class="wrap sec"><div class="grid g2" style="align-items:start">
+ <div class="card"><div class="row" style="justify-content:space-between"><div><h2 style="margin:0">${esc(name(p))}</h2><p class="note">${p.id} · ${ageAt(p.nais)} ans · ${esc(p.club)}</p></div>${qr(p.id,96)}</div>
+ <div class="row" style="margin:8px 0 12px">${okPres(p)?'<span class="pill ok">Présence confirmée</span>':'<span class="pill w">À confirmer</span>'}<span class="pill ok">${p.pay} · ${$$(due(p))}</span><span class="pill ok">Décharge signée</span><span class="pill ok">Autorisation parentale signée</span></div>
+ <p class="note">Mêmes numéros dans deux disciplines différentes : c'est permis.</p></div>
+ ${p.ins.map(i=>`<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:12px"><h3 style="margin:0">${CB(i.c).nom}</h3>${plate(i.n,1)}</div><ul class="tl">${path(p.id,RK(i.c)).map(s=>`<li class="${s.ok?'ok':''}"><b>${s.l}</b><span>${s.v}</span></li>`).join('')}</ul></div>`).join('')}
+ </div><p class="note" style="margin-top:16px">Astuce maquette : saisis les résultats de VTT Pro Rubber dans l'écran Officiel, puis reviens ici pour voir le parcours d'Alexis se mettre à jour.</p></section>`}
+
+/* ---------- Admin ---------- */
+const TABS=[['ed','Éditions'],['cat','Catégories'],['hor','Horaire'],['dec','Décharges'],['usr','Utilisateurs'],['log','Journal'],['bou','Bourses'],['exp','Exports'],['msg','Messages']];
+function admin(){let b='';const t=AD.t;
+ if(t=='ed')b=`<div class="row" style="margin-bottom:14px"><button class="btn p" data-a="dup">Dupliquer 2027 pour créer 2028</button><button class="btn" data-a="toast" data-v="Formulaire de nouvelle édition vierge (maquette).">Créer une édition vierge</button></div>
+ <div class="grid g3">${[['2027','33e édition','Active · inscriptions ouvertes jusqu\'au 12 mars',P.length+' inscrits','ok'],['2026','32e édition','Archivée','214 inscrits',''],['2025','31e édition','Archivée','198 inscrits',''],['2024','30e édition','Archivée','187 inscrits','']].map(e=>`<div class="card"><span class="pill ${e[4]}">${e[2]}</span><h3 style="margin-top:8px">Mountain Cross ${e[0]}</h3><p class="note">${e[1]} · ${e[3]}</p><p class="note">Inscriptions, décharges, présences, résultats et journal conservés.</p></div>`).join('')}</div>`;
+ if(t=='cat')b=`<p class="note">Tout se modifie ici, sans programmeur. Niveaux, prix et paramètres de course provisoires.</p><div class="card scroll" style="padding:0"><table><thead><tr><th>Catégorie</th><th>Discipline</th><th>Niveau</th><th>Prix</th><th>Format</th><th>Max/moto</th><th>Qualifs</th><th>Directs</th><th>LCQ</th><th>Repêchés</th><th>Finale</th><th>Finale B</th><th>Inscrits</th><th>Active</th><th></th></tr></thead><tbody>${CATS.map(c=>`<tr><td><b>${c.nom}</b>${c.grp?'<br><small class="note">Course commune MX Pro</small>':''}</td><td>${DISC[c.disc]}</td><td>${c.niv||'Ouvert'}</td><td>${$$(c.prix)}</td><td>${c.fmt=='auto'?'Auto (< '+c.seuil+' → heats)':FMTL[c.fmt]}</td><td>${c.max}</td><td>${c.q}</td><td>${c.dir}</td><td>${c.q}</td><td>${c.rep}</td><td>${c.fin}</td><td>${c.finB?'Oui':'Non'}</td><td>${P.filter(p=>p.ins.some(i=>i.c==c.id)).length}</td><td><button class="sw ${c.actif?'on':''}" data-a="act" data-v="${c.id}" aria-label="Activer ${c.nom}"></button></td><td><button class="btn sm" data-a="ecat" data-v="${c.id}">Modifier</button></td></tr>`).join('')}</tbody></table></div>
+ <div class="card" style="margin-top:16px"><h3>Règles de compatibilité</h3><ul class="list"><li>Disciplines différentes : toujours permis.</li><li>Même discipline, niveaux différents : refusé automatiquement.</li><li>Exceptions : VTT Intermédiaire Open Rubber + VTT Pro Open Vissé, et Motoneige Inter (700 et moins) + Motoneige Pro Sport Open <button class="btn sm" data-a="toast" data-v="Ajout d'une exception (maquette).">Ajouter une exception</button></li><li>MX Pro 250 et MX Pro 450 : inscriptions et classements séparés, même course. Numéro unique entre les deux, un pilote choisit une seule cylindrée.</li><li>Catégories ouvertes (niveau ignoré) : VTT Sport 2x4 400 et moins, VTT Femmes, VTT 4x4, Side by side, Vieux-Pot, 3 roues, Minis.</li></ul></div>`;
+ if(t=='hor')b=`<div class="card scroll" style="padding:0"><table><thead><tr><th>Ordre</th><th>Bloc</th><th>Course</th><th></th></tr></thead><tbody>${SCH.map((s,i)=>`<tr ${i==S.cur?'style="background:var(--bsoft)"':''}><td><b>${i+1}</b></td><td>${s.bloc}</td><td>${esc(LBL(s))}${i==S.cur?' <span class="pill">En cours</span>':''}</td><td style="white-space:nowrap"><button class="btn sm" data-a="mv" data-v="${i}:-1" aria-label="Monter">▲</button> <button class="btn sm" data-a="mv" data-v="${i}:1" aria-label="Descendre">▼</button> <button class="btn sm" data-a="rm" data-v="${i}" aria-label="Retirer">✕</button></td></tr>`).join('')}</tbody></table></div>
+ <div class="card row" style="margin-top:14px"><input id="nb" placeholder="Bloc" style="flex:1 1 140px"><input id="nl" placeholder="Description de la course" style="flex:3 1 220px"><button class="btn p" data-a="addh">Ajouter</button></div>`;
+ if(t=='dec')b=`<div class="card scroll"><table><thead><tr><th>Version</th><th>Édition</th><th>Statut</th><th>Signatures</th><th></th></tr></thead><tbody><tr><td><b>v2027-1</b></td><td>2027</td><td><span class="pill ok">Active</span> Formulaire de l'assureur</td><td>${P.filter(p=>p.dech).length}</td><td><button class="btn sm" data-a="vwaiv">Voir</button></td></tr><tr><td>v2026-2</td><td>2026</td><td>Archivée</td><td>214</td><td></td></tr><tr><td>v2026-1</td><td>2026</td><td>Remplacée</td><td>37</td><td></td></tr></tbody></table><p class="note" style="margin-top:10px">Une nouvelle version n'efface jamais les signatures précédentes : chaque signature garde la version qu'elle a acceptée.</p><button class="btn" data-a="toast" data-v="Éditeur de nouvelle version de décharge (maquette).">Nouvelle version</button></div>`;
+ if(t=='usr')b=`<div class="card scroll"><table class="stack"><thead><tr><th>Nom</th><th>Rôle</th><th>Accès</th><th>Dernière activité</th></tr></thead><tbody>${[['Seb','Administrateur','Tout'],['Julie','Bénévole inscription','Recherche, présence, paiement, décharges'],['Marco','Bénévole inscription','Recherche, présence, paiement, décharges'],['Steve','Officiel de course','Motos, résultats, LCQ, finales'],['Karine','Officiel de course','Motos, résultats, LCQ, finales']].map(u=>`<tr><td><b>${u[0]}</b></td><td><span class="pill">${u[1]}</span></td><td>${u[2]}</td><td>${LOG.find(l=>l.u.startsWith(u[0]))?.t||'—'}</td></tr>`).join('')}</tbody></table><button class="btn" style="margin-top:12px" data-a="toast" data-v="Invitation d'un utilisateur par courriel (maquette).">Inviter un utilisateur</button></div>`;
+ if(t=='log'){const f=norm(AD.lf);b=`<input id="lf" placeholder="Filtrer par pilote, utilisateur ou action" value="${esc(AD.lf)}" style="margin-bottom:12px"><div class="card scroll" style="padding:0"><table class="stack"><thead><tr><th>Heure</th><th>Utilisateur</th><th>Action</th></tr></thead><tbody id="logb">${logRows(f)}</tbody></table></div>`}
+ if(t=='bou'){const units=CATS.filter(c=>c.actif).map(c=>c.id);const tot=totalPaid();const sp=units.reduce((a,id)=>a+CB(id).bpct,0);const paidOut=id=>[0,1,2].reduce((x,j)=>x+prize(id,j),0);const tv=units.reduce((a,id)=>a+paidOut(id),0);const pc=v=>tot?(Math.round(v/tot*1000)/10).toLocaleString('fr-CA')+' %':'0 %';b=`<div class="stats" style="margin-bottom:16px"><div class="card"><div class="stat">${$$(tot)}</div><span>total des inscriptions payées, toutes catégories</span></div><div class="card"><div class="stat">${pc(tv)}</div><span>du total versé en bourses, arrondis inclus (${sp} % prévus)</span></div><div class="card"><div class="stat">${$$(units.reduce((a,id)=>a+potOf(id),0))}</div><span>bourses calculées</span></div><div class="card"><div class="stat">${$$(units.reduce((a,id)=>a+[0,1,2].reduce((x,j)=>x+prize(id,j),0),0))}</div><span>total versé (avec arrondis)</span></div></div>
+ <div class="card" style="margin-bottom:16px"><h3>Répartition entre les gagnants</h3><p class="note">Bourse d'une catégorie = son pourcentage × total des inscriptions de toutes les catégories. Elle est ensuite répartie entre les 3 premiers.</p>
+ <div class="form">${BRS.split.map((v,k)=>`<label class="f"><span>Part du ${k+1}${k?'e':'er'} (%)</span><input type="number" min="0" max="100" data-b="s${k}" value="${v}"></label>`).join('')}</div>
+ ${BRS.split.reduce((a,b)=>a+b,0)!=100?`<p class="msg w" style="margin-top:10px">La répartition totalise ${BRS.split.reduce((a,b)=>a+b,0)} % au lieu de 100 %.</p>`:''}${sp>100?`<p class="msg bad" style="margin-top:10px">Les pourcentages des catégories dépassent 100 % du total.</p>`:''}</div>
+ <div class="card scroll" style="padding:0"><table><thead><tr><th>Catégorie</th><th>% du total</th><th>Bourse</th><th>1er</th><th>2e</th><th>3e</th><th>Total versé</th><th>% réel</th></tr></thead><tbody>${units.map(id=>`<tr><td>${CB(id).nom}</td><td><input type="number" min="0" max="100" step="0.5" data-bc="${id}" value="${CB(id).bpct}" style="width:90px;min-height:38px;padding:6px 8px" aria-label="Pourcentage ${CB(id).nom}"></td><td><b>${$$(potOf(id))}</b></td>${[0,1,2].map(j=>{const o=CB(id).bov?.[j];const man=o!=null&&o!=='';return `<td><input type="number" min="0" step="5" data-bo="${id}:${j}" value="${prize(id,j)}" style="width:90px;min-height:38px;padding:6px 8px;${man?'border-color:var(--blue);font-weight:700':''}" aria-label="Montant ${j+1} ${CB(id).nom}">${man?`<br><small class="note">calculé : ${$$(calcPrize(id,j))} <button class="btn sm" style="min-height:26px;padding:0 6px" data-a="bor" data-v="${id}:${j}">↺</button></small>`:''}</td>`}).join('')}<td><b>${$$(paidOut(id))}</b></td><td>${pc(paidOut(id))}</td></tr>`).join('')}</tbody></table></div>
+ <p class="note" style="margin-top:10px">Montants recalculés en direct à chaque paiement confirmé. Tu peux remplacer un montant pour l'arrondir : il est alors fixé (en bleu) et ↺ revient au calcul. Les gagnants et leurs montants apparaissent dans les classements finaux.</p><button class="btn" data-a="toast" data-v="La liste de paiement des bourses s'imprime ici (PDF).">Imprimer la liste de paiement</button>`}
+ if(t=='exp')b=`<div class="grid g3">${['Inscriptions','Présences','Résultats','Paiements','Bourses (phase future)'].map(x=>`<div class="card"><h3>${x}</h3><div class="row"><button class="btn sm" data-a="toast" data-v="Export ${x} en Excel : le fichier se télécharge dans le vrai site.">Excel</button><button class="btn sm" data-a="toast" data-v="Export ${x} en PDF : le fichier se télécharge dans le vrai site.">PDF</button></div></div>`).join('')}</div>`;
+ if(t=='msg')b=`<div class="card"><h3>Envoyer un message aux pilotes</h3><div class="form"><label class="f"><span>Destinataires</span><select><option>Tous les inscrits (${P.length})</option><option>Pilotes non confirmés</option><option>Une catégorie</option><option>Parents sans autorisation signée</option></select></label><label class="f"><span>Canal</span><select><option>Courriel et SMS</option><option>Courriel</option><option>SMS</option></select></label></div><textarea style="margin-top:12px" rows="4">Rappel : accueil des pilotes dès 7h00 samedi. Apportez le montant exact en argent comptant.</textarea><button class="btn p" style="margin-top:12px" data-a="toast" data-v="Message mis en file d'envoi (maquette : rien n'est envoyé).">Envoyer</button></div>`;
+ return `${role('Connecté : Seb · Administrateur')}<section class="wrap sec"><h2>Administration · Mountain Cross 2027</h2><div class="tabs scroll">${TABS.map(x=>`<button class="${x[0]==t?'on':''}" data-a="tab" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>${b}</section>`}
+const logRows=f=>LOG.filter(l=>!f||norm(l.u+l.a).includes(f)).map(l=>`<tr><td><b>${l.t}</b></td><td>${esc(l.u)}</td><td>${esc(l.a)}</td></tr>`).join('');
+function catModal(c){const x=CB(c);const n=(k,l)=>`<label class="f"><span>${l}</span><input type="number" min="0" data-cf="${k}" value="${x[k]}"></label>`;
+ return `<div class="ov"><div class="dlg"><h3>Modifier · ${x.nom}</h3><div class="form"><label class="f"><span>Nom</span><input data-cf="nom" value="${esc(x.nom)}"></label><label class="f"><span>Discipline</span><select data-cf="disc">${Object.keys(DISC).map(d=>`<option value="${d}" ${d==x.disc?'selected':''}>${DISC[d]}</option>`).join('')}</select></label>
+ <label class="f"><span>Format de course</span><select data-cf="fmt">${Object.keys(FMTL).map(f=>`<option value="${f}" ${x.fmt==f?'selected':''}>${FMTL[f]}</option>`).join('')}</select></label>${n('seuil','Seuil auto : 2 heats si moins de … présents')}${n('prix','Prix ($)')}${n('max','Max. pilotes par moto')}${n('q','Nombre de qualifications')}${n('dir','Qualifiés directs par qualif')}${n('rep','Repêchés par LCQ')}${n('fin','Taille de la finale')}</div>
+ <div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn" data-a="close">Annuler</button><button class="btn p" data-a="scat" data-v="${c}">Enregistrer</button></div></div></div>`}
+
+/* ---------- Rendu ---------- */
+const ROUTES={guide,accueil:home,inscription:reg,confirmation,'signature-parent':parentSign,direct:live,resultats:results,pilote:portal,benevole:vol,officiel:off,admin};
+const cur=()=>{const h=location.hash.slice(1);return ROUTES[h]?h:'accueil'};
+function rr(){sync();const h=cur();$('#app').innerHTML=ROUTES[h]();nav(h);if(E)$('#modal').innerHTML=entryModal();setupPad()}
+function go(){closeM();rr();window.scrollTo(0,0)}
+function modal(h){$('#modal').innerHTML=h}
+function closeM(){E=null;$('#modal').innerHTML=''}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3200)}
+function setupPad(){const cv=$('#sig');if(!cv)return;const h=cur();const st=h=='inscription'?R:PS;const r=cv.getBoundingClientRect();cv.width=r.width*2;cv.height=r.height*2;const x=cv.getContext('2d');x.scale(2,2);x.lineWidth=2.5;x.lineCap='round';x.strokeStyle='#0a1220';
+ if(st.sig){const im=new Image();im.onload=()=>x.drawImage(im,0,0,r.width,r.height);im.src=st.sig}
+ let dn=false;const pt=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+ cv.onpointerdown=e=>{dn=true;cv.setPointerCapture(e.pointerId);const[a,b]=pt(e);x.beginPath();x.moveTo(a,b)};
+ cv.onpointermove=e=>{if(!dn)return;const[a,b]=pt(e);x.lineTo(a,b);x.stroke()};
+ cv.onpointerup=()=>{if(!dn)return;dn=false;const was=!!st.sig;st.sig=cv.toDataURL();if(!was){const y=scrollY;rr();scrollTo(0,y)}}}
+const setPath=(path,v)=>{const ks=path.split('.');const root={R,PS,E}[ks[0]];let o=root;for(const k of ks.slice(1,-1))o=o[k]??(o[k]={});o[ks[ks.length-1]]=v};
+const keep=f=>{const y=scrollY;f();rr();scrollTo(0,y)};
+
+const A={
+ gjump(v){document.getElementById('g-'+v)?.scrollIntoView({behavior:'smooth'})},
+ next(){R.st++;if(R.st==4&&!rMinor())R.st=5;go()},
+ prev(){R.st--;if(R.st==4&&!rMinor())R.st=3;go()},
+ cat(v){const c=CB(v);if(R.cats.includes(v)){R.cats=R.cats.filter(x=>x!=v);delete R.nums[v]}else{const cf=R.cats.map(CB).find(s=>conflict(s,c));if(cf)return toast(`Refusé : ${c.nom} et ${cf.nom} ne peuvent pas être combinées (${why(c,cf)}).`);R.cats.push(v)}keep(()=>{})},
+ num(v){const[c,n]=v.split(':');R.nums[c]=n;delete R.tryv[c];keep(()=>{})},
+ try(c){const n=document.querySelector(`[data-try="${c}"]`).value.trim().toUpperCase();if(!n)return;if(!NUMOK(n)){R.tryv[c]={n,ok:false,bad:true};return keep(()=>{})}const ok=!taken(c).has(n);R.tryv[c]={n,ok};if(ok)R.nums[c]=n;keep(()=>{})},
+ auto(c){R.nums[c]=freeNums(c)[0];delete R.tryv[c];keep(()=>{})},
+ rg(v){const[c,k]=v.split(':');(R.rg??={})[c]=+k;keep(()=>{});const d=document.querySelectorAll('#app details')[R.cats.indexOf(c)];if(d)d.open=true},
+ tg(v){R[v]=!R[v];keep(()=>{})},
+ clrsig(){const st=cur()=='inscription'?R:PS;st.sig=null;keep(()=>{})},
+ conf(v){R.conf=v;keep(()=>{})},
+ submit(){const p=mk(R.p.pre,R.p.nom,R.p.nais);Object.assign(p,{ville:R.p.ville,tel:R.p.tel,mail:R.p.mail,urg:R.p.urg,urgTel:R.p.urgTel,club:R.p.club,comm:R.p.comm,ins:R.cats.map(c=>({c,n:R.nums[c]})),dechAt:'aujourd\'hui '+nowT(),par:minor({nais:R.p.nais})?false:null,pi:{...R.par},parNom:R.par.nom});P.push(p);S.lastReg=p.id;PS.sn=R.par.nom;PS.done=false;log('Inscription en ligne',`Nouvelle inscription · ${name(p)} (${p.ins.map(i=>CB(i.c).nom+' #'+i.n).join(', ')})`);R=blankReg();location.hash='confirmation'},
+ ptg(v){PS[v]=!PS[v];keep(()=>{})},
+ psign(){const p=PB(S.lastReg)||P[P.length-1];p.par=true;p.parNom=PS.sn;p.parAt='aujourd\'hui '+nowT();PS.done=true;log('Parent (lien courriel)',`Autorisation parentale signée par ${PS.sn} · ${name(p)}`);go()},
+ sel(v){V.sel=v;$('#pcard').innerHTML=pcard();document.querySelectorAll('#vres button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));if(innerWidth<900)$('#pcard').scrollIntoView({behavior:'smooth'})},
+ arr(){const p=PB(V.sel);p.arr=!p.arr;log('Julie (bénévole)',`${p.arr?'Arrivée confirmée':'Arrivée annulée'} · ${name(p)}`);keep(()=>{})},
+ pay(v){const p=PB(V.sel);p.pay=v;log('Julie (bénévole)',`Paiement : ${v} (${due(p)} $) · ${name(p)}`);keep(()=>{})},
+ dsign(){const p=PB(V.sel);p.dech=true;p.dechAt='aujourd\'hui '+nowT();p.ip='tablette accueil';log('Julie (bénévole)',`Décharge signée sur place · ${name(p)}`);keep(()=>{})},
+ resend(){const p=PB(V.sel);log('Julie (bénévole)',`Lien d'autorisation renvoyé · ${name(p)}`);toast('Lien renvoyé au parent par courriel et SMS (maquette).')},
+ psite(){const p=PB(V.sel);p.par=true;p.parNom='Parent sur place';p.parAt='aujourd\'hui '+nowT();log('Julie (bénévole)',`Autorisation parentale signée sur la tablette · ${name(p)}`);keep(()=>{})},
+ vwaiv(){const p=PB(V.sel)||P[0];modal(`<div class="ov"><div class="dlg">${WV(wvP(p))}<p class="msg ok">Accepté en ligne par ${esc(name(p))} le ${p.dechAt} · IP ${p.ip}${minor(p)&&p.par?` · parent : ${esc(p.parNom)} le ${p.parAt}`:''}</p><div class="row" style="justify-content:flex-end"><button class="btn" data-a="toast" data-v="Le PDF du formulaire de l'assureur, rempli et signé, se télécharge ici.">PDF rempli</button><button class="btn" data-a="close">Fermer</button></div></div></div>`)},
+ scan(){modal(`<div class="ov"><div class="dlg"><h3>Scanner le QR code</h3><div class="scan"><div></div></div><p class="note">Dans le vrai site, la caméra de la tablette lit le code et ouvre le dossier.</p><div class="row" style="justify-content:flex-end"><button class="btn" data-a="close">Fermer</button><button class="btn p" data-a="scanok">Simuler une lecture</button></div></div></div>`)},
+ scanok(){const c=P.filter(p=>!okPres(p));const p=pick(c.length?c:P);closeM();V.q='';V.sel=p.id;keep(()=>{});toast('QR lu : dossier '+p.id+' ouvert')},
+ off(){if(V.off){toast(`${V.pend} modification(s) synchronisée(s).`);V.pend=0}V.off=!V.off;keep(()=>{})},
+ ocat(v){O.c=v;keep(()=>{})},
+ gen(){const sv=$('#seuil');if(sv)CB(O.c).seuil=+sv.value||CB(O.c).seuil;genMotos(O.c);log('Steve (officiel)',RACE[O.c].fmt=='heats'?`Heats générés · ${CB(O.c).nom}`:`Motos générées · ${CB(O.c).nom} (${RACE[O.c].Q.length} qualifications)`);keep(()=>{})},
+ fmt(v){const c=CB(O.c);const sv=$('#seuil');if(sv)c.seuil=+sv.value||c.seuil;c.fmt=v;log('Steve (officiel)',`Format ${FMTL[v]} · ${c.nom}`);keep(()=>{})},
+ glcq(){genLCQ(O.c);log('Steve (officiel)',`LCQ générés · ${CB(O.c).nom}`);keep(()=>{})},
+ gfin(){genFin(O.c);log('Steve (officiel)',`Finales générées · ${CB(O.c).nom}`);keep(()=>{})},
+ reset(){delete RACE[O.c];keep(()=>{})},
+ rand(v){const[k,i]=v.split(':');fillRandom(RACE[O.c][k][+i]);S.last={c:O.c,k,i:+i};log('Steve (officiel)',`Résultats saisis · ${CB(O.c).nom} ${glabel(k,+i,O.c)}`);keep(()=>{})},
+ entry(v){const[k,i]=v.split(':');const g=RACE[O.c][k][+i];E={c:O.c,k,i:+i,o:g.res?g.res.filter(id=>!g.dnf.includes(id)):[],tm:{...g.tm},com:g.com||''};modal(entryModal())},
+ tap(v){E.o.push(v);modal(entryModal())},
+ undo(){E.o.pop();modal(entryModal())},
+ save(){const g=RACE[E.c][E.k][E.i];const rem=g.r.filter(id=>!E.o.includes(id));g.res=[...E.o,...rem];g.dnf=rem;g.tm=E.tm;g.com=E.com;S.last={c:E.c,k:E.k,i:E.i};log('Steve (officiel)',`Résultats saisis · ${CB(E.c).nom} ${glabel(E.k,E.i,E.c)}`);closeM();keep(()=>{})},
+ close(){closeM()},
+ advance(){if(S.cur<SCH.length-1)S.cur++;log('Steve (officiel)',`Course en cours : ${LBL(SCH[S.cur])}`);keep(()=>{});toast('Affichage en direct mis à jour')},
+ rcat(v){RS.c=v;keep(()=>{})},
+ login(){PO.in=true;keep(()=>{})},
+ tab(v){AD.t=v;keep(()=>{})},
+ act(v){const c=CB(v);c.actif=!c.actif;log('Seb (admin)',`Catégorie ${c.actif?'activée':'désactivée'} · ${c.nom}`);keep(()=>{})},
+ ecat(v){modal(catModal(v))},
+ scat(v){const c=CB(v);document.querySelectorAll('[data-cf]').forEach(i=>{const k=i.dataset.cf;c[k]=i.type=='number'?+i.value:i.value});log('Seb (admin)',`Catégorie modifiée · ${c.nom}`);closeM();keep(()=>{});toast('Catégorie enregistrée')},
+ mv(v){const[i,d]=v.split(':').map(Number);const j=i+d;if(j<0||j>=SCH.length)return;[SCH[i],SCH[j]]=[SCH[j],SCH[i]];[SCH[i].h,SCH[j].h]=[SCH[j].h,SCH[i].h];keep(()=>{})},
+ rm(v){const s=SCH.splice(+v,1)[0];if(+v<S.cur)S.cur--;log('Seb (admin)',`Retiré de l'horaire · ${s.l}`);keep(()=>{})},
+ addh(){const l=$('#nl').value.trim();if(!l)return toast('Ajoute une description.');SCH.push({h:'',bloc:$('#nb').value||'—',l,ref:null});log('Seb (admin)',`Ajouté à l'horaire · ${l}`);keep(()=>{})},
+ dup(){modal(`<div class="ov"><div class="dlg"><h3>Dupliquer 2027 → Mountain Cross 2028</h3><p>Éléments copiés dans la nouvelle édition :</p><ul class="list"><li>Catégories et leurs paramètres <b>✓</b></li><li>Frais de compétition <b>✓</b></li><li>Horaire <b>✓</b></li><li>Règlements et décharge (nouvelle version à valider) <b>✓</b></li><li>Inscriptions, présences et résultats <span class="note">restent dans l'archive 2027</span></li></ul><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" data-a="close">Annuler</button><button class="btn p" data-a="dupok">Créer 2028</button></div></div></div>`)},
+ dupok(){closeM();log('Seb (admin)','Édition 2028 créée par duplication de 2027');toast('Édition 2028 créée en brouillon (maquette).')},
+ bor(v){const[id,j]=v.split(':');CB(id).bov[+j]=null;keep(()=>{})},
+ toast(v){toast(v)}
+};
+document.addEventListener('click',e=>{if(e.target.classList.contains('ov'))return closeM();const b=e.target.closest('[data-a]');if(!b||b.disabled||b.getAttribute('aria-disabled')=='true'&&b.dataset.a!='cat')return;const f=A[b.dataset.a];if(f){e.preventDefault();f(b.dataset.v)}});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.f){setPath(t.dataset.f,t.value);if(t.dataset.f.startsWith('R.')||t.dataset.f.startsWith('PS.')){const btn=$('[data-a=next],[data-a=psign]');if(btn&&t.type!='date'){const y=scrollY,id=t.dataset.f,pos=t.selectionStart;rr();scrollTo(0,y);const n=document.querySelector(`[data-f="${id}"]`);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}}}}
+ if(t.id=='vq'){V.q=t.value;$('#vres').innerHTML=vres()}
+ if(t.id=='lf'){AD.lf=t.value;$('#logb').innerHTML=logRows(norm(t.value))}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.b){BRS.split[+t.dataset.b.slice(1)]=+t.value||0;return keep(()=>{})}if(t.dataset.bo){const[id,j]=t.dataset.bo.split(':');const c=CB(id);(c.bov??=[null,null,null])[+j]=t.value===''?null:+t.value;log('Seb (admin)',`Bourse ${c.nom}, ${+j+1}${+j?'e':'er'} : ${t.value} $ (manuel)`);return keep(()=>{})}if(t.dataset.bc){const c=CB(t.dataset.bc);c.bpct=+t.value||0;log('Seb (admin)',`Bourse ${c.nom} : ${c.bpct} % du total`);return keep(()=>{})}if(t.id=='seuil'){CB(O.c).seuil=+t.value||CB(O.c).seuil;return keep(()=>{})}if(t.dataset.f&&(t.type=='date'||t.tagName=='SELECT')){setPath(t.dataset.f,t.value);keep(()=>{})}});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&$('#modal').innerHTML)closeM()});
+addEventListener('hashchange',go);
+go();
+}
+</script>
+</body>
+</html>
