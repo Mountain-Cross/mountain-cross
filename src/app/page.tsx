@@ -21,17 +21,7 @@ export default function Accueil() {
         </div>
       </header>
 
-      <section className="mx-auto grid max-w-4xl gap-4 px-5 py-8 sm:grid-cols-3">
-        {sections.map((s) => (
-          <div key={s.titre} className="rounded-xl border border-line bg-card p-5">
-            <h2 className="font-semibold">{s.titre}</h2>
-            <p className="mt-1 text-sm text-mute">{s.texte}</p>
-            <p className="mt-3 text-xs font-medium text-blue">Bientôt disponible</p>
-          </div>
-        ))}
-      </section>
-
-      <section className="mx-auto max-w-4xl px-5 pb-10">
+      <section className="mx-auto max-w-4xl px-5 pt-8">
         <Image
           src="/affiche-2027.jpg"
           alt="Affiche du Mountain Cross 2027"
@@ -39,6 +29,16 @@ export default function Accueil() {
           height={907}
           className="h-auto w-full rounded-xl"
         />
+      </section>
+
+      <section className="mx-auto grid max-w-4xl gap-4 px-5 pt-6 pb-10 sm:grid-cols-3">
+        {sections.map((s) => (
+          <div key={s.titre} className="rounded-xl border border-line bg-card p-5">
+            <h2 className="font-semibold">{s.titre}</h2>
+            <p className="mt-1 text-sm text-mute">{s.texte}</p>
+            <p className="mt-3 text-xs font-medium text-blue">Bientôt disponible</p>
+          </div>
+        ))}
       </section>
 
       <footer className="border-t border-line py-6 text-center text-xs text-mute">
