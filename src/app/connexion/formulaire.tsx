@@ -5,16 +5,16 @@ import { createClient } from "@/lib/supabase/client";
 
 export default function FormulaireConnexion() {
   const [courriel, setCourriel] = useState("");
-  const [etat, setEtat] = useState<"saisie" | "envoi" | "envoye" | "erreur">("saisie");
+  const [etat, setEtat] = useState<"saisie" | "envoi" | "envoye" | "erreur" | "attente">("saisie");
 
   async function envoyer(e: React.FormEvent) {
     e.preventDefault();
     setEtat("envoi");
     const { error } = await createClient().auth.signInWithOtp({
       email: courriel.trim(),
-      options: { emailRedirectTo: `${window.location.origin}/auth/callback` },
+      options: { emailRedirectTo: `${window.location.origin}/auth/confirm` },
     });
-    setEtat(error ? "erreur" : "envoye");
+    setEtat(error ? (error.status === 429 ? "attente" : "erreur") : "envoye");
   }
 
   if (etat === "envoye") {
@@ -45,6 +45,11 @@ export default function FormulaireConnexion() {
       >
         {etat === "envoi" ? "Envoi…" : "Recevoir mon lien"}
       </button>
+      {etat === "attente" && (
+        <p className="text-sm text-red-600">
+          Un lien vient déjà d’être envoyé. Attends une minute avant d’en demander un autre.
+        </p>
+      )}
       {etat === "erreur" && (
         <p className="text-sm text-red-600">
           L’envoi a échoué. Attends une minute et réessaie.
