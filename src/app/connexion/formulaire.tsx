@@ -12,15 +12,15 @@ export default function FormulaireConnexion() {
     setEtat("envoi");
     const { error } = await createClient().auth.signInWithOtp({
       email: courriel.trim(),
-      options: { emailRedirectTo: `${window.location.origin}/auth/confirm` },
+      options: { emailRedirectTo: `${window.location.origin}/auth/confirm`, shouldCreateUser: false },
     });
-    setEtat(error ? (error.status === 429 ? "attente" : "erreur") : "envoye");
+    setEtat(!error || error.code === "otp_disabled" || error.status === 422 ? "envoye" : error.status === 429 ? "attente" : "erreur");
   }
 
   if (etat === "envoye") {
     return (
       <p className="rounded-lg border border-line bg-card p-4 text-sm">
-        C’est parti! Vérifie ta boîte courriel (et les indésirables) et clique sur le lien reçu.
+        Si cette adresse fait partie du comité, un lien vient d’être envoyé. Vérifie ta boîte courriel (et les indésirables).
       </p>
     );
   }
