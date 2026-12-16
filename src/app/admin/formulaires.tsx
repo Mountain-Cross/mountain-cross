@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { enregistrerCategorie, enregistrerEdition, type Resultat } from "./actions";
+import { ajouterCategorie, enregistrerCategorie, enregistrerEdition, type Resultat } from "./actions";
 
 export type Categorie = {
   id: string;
@@ -13,6 +13,12 @@ export type Categorie = {
   seuil: number;
   bourse_pct: number;
   partage: number[];
+  max_par_vague: number;
+  nb_qualifs: number;
+  qualifies_directs: number;
+  repeches: number;
+  places_finale: number;
+  finale_b: boolean;
 };
 
 export type Edition = {
@@ -38,9 +44,30 @@ export function FormCategorie({ c }: { c: Categorie }) {
   return (
     <form action={action} className="grid gap-2 rounded-xl border border-line bg-card p-3 sm:grid-cols-[1fr_auto] sm:items-center">
       <input type="hidden" name="id" value={c.id} />
-      <div>
-        <p className="font-medium">{c.nom}</p>
+      <div className="flex flex-col gap-1">
+        <input name="nom" required defaultValue={c.nom} aria-label="Nom de la catégorie" className={`${champ} font-medium`} />
         {c.groupe_course && <p className="text-xs text-mute">Course commune : {c.groupe_course.toUpperCase()}</p>}
+        <details className="text-xs">
+          <summary className="cursor-pointer text-mute">Paramètres de course</summary>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {(
+              [
+                ["max_par_vague", "Max par vague", c.max_par_vague],
+                ["nb_qualifs", "Nb de qualifs", c.nb_qualifs],
+                ["qualifies_directs", "Qualifiés directs / qualif", c.qualifies_directs],
+                ["repeches", "Repêchés / LCQ", c.repeches],
+                ["places_finale", "Places en finale", c.places_finale],
+              ] as const
+            ).map(([n, t, v]) => (
+              <label key={n} className="flex flex-col">{t}
+                <input name={n} type="number" min="0" max="60" defaultValue={v} className={`${champ} w-20`} />
+              </label>
+            ))}
+            <label className="flex items-center gap-1 self-end pb-1">
+              <input name="finale_b" type="checkbox" defaultChecked={c.finale_b} /> Finale B
+            </label>
+          </div>
+        </details>
       </div>
       <div className="flex flex-wrap items-end gap-2 text-xs">
         <label className="flex flex-col">Prix ($)
@@ -110,5 +137,45 @@ export function FormEdition({ e }: { e: Edition }) {
         <Etat r={r} pending={pending} />
       </div>
     </form>
+  );
+}
+
+export function FormAjoutCategorie({ editionId }: { editionId: string }) {
+  const [r, action, pending] = useActionState(ajouterCategorie, null);
+  return (
+    <details className="rounded-xl border border-dashed border-line p-3">
+      <summary className="cursor-pointer font-medium text-blue">+ Ajouter une catégorie</summary>
+      <form action={action} className="mt-3 flex flex-wrap items-end gap-2 text-xs">
+        <input type="hidden" name="edition_id" value={editionId} />
+        <label className="flex flex-1 flex-col">Nom
+          <input name="nom" required className={`${champ} min-w-56`} />
+        </label>
+        <label className="flex flex-col">Discipline
+          <select name="discipline" className={champ}>
+            <option value="VTT">VTT</option>
+            <option value="MX">Motocross</option>
+            <option value="NEIGE">Motoneige</option>
+            <option value="SXS">Side by side</option>
+            <option value="R3">3 roues</option>
+            <option value="KIDS">Minis pour enfants</option>
+          </select>
+        </label>
+        <label className="flex flex-col">Niveau
+          <select name="niveau" className={champ}>
+            <option value="">Aucun (ouvert à tous)</option>
+            <option value="Débutant">Débutant</option>
+            <option value="Inter">Intermédiaire</option>
+            <option value="Pro">Pro</option>
+          </select>
+        </label>
+        <label className="flex flex-col">Prix ($)
+          <input name="prix" type="number" min="0" defaultValue={25} className={`${champ} w-16`} />
+        </label>
+        <button disabled={pending} className="rounded-md bg-blue px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-60">
+          Ajouter
+        </button>
+        <Etat r={r} pending={pending} />
+      </form>
+    </details>
   );
 }
