@@ -76,7 +76,7 @@ async function Contenu({ searchParams }: { searchParams: PageProps<"/admin/inscr
                 <p className="text-xs text-mute">Inscrit le {date.format(new Date(i.created_at))} · code <Link href={`/inscription/confirmation/${i.code}`} className="font-mono underline" target="_blank">{i.code}</Link></p>
               </div>
               <div className="text-right">
-                <p className="font-semibold">{Number(i.montant_total)} $</p>
+                <p className="font-semibold">{Number(i.montant_total)}&nbsp;$</p>
                 <p className="text-xs">{i.statut_paiement}</p>
               </div>
             </div>

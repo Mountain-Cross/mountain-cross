@@ -214,7 +214,7 @@ export default function Formulaire({ categories, compatibles, dateCourse, apercu
                           className={`rounded-lg border p-3 text-left text-sm ${on ? "border-blue bg-blue/10" : "border-line"} disabled:cursor-not-allowed disabled:opacity-50`}
                         >
                           <span className="font-medium">{on ? "✓ " : ""}{c.nom}</span>
-                          <span className="block text-xs text-mute">{c.niveau ? `Niveau ${c.niveau}` : "Ouverte à tous les niveaux"} · {Number(c.prix)} $</span>
+                          <span className="block text-xs text-mute">{c.niveau ? `Niveau ${c.niveau}` : "Ouverte à tous les niveaux"} · {Number(c.prix)}&nbsp;$</span>
                           {conflit && !on && <span className="block text-xs text-red-600">Incompatible avec {conflit[0].nom} ({conflit[1]})</span>}
                         </button>
                       );
@@ -223,7 +223,7 @@ export default function Formulaire({ categories, compatibles, dateCourse, apercu
                 </div>
               );
             })}
-            <Message type="info">Total des frais : <b>{total} $</b>, payable sur place en argent comptant.</Message>
+            <Message type="info">Total des frais : <b>{total}&nbsp;$</b>, payable sur place en argent comptant.</Message>
           </div>
         )}
 
@@ -313,12 +313,12 @@ export default function Formulaire({ categories, compatibles, dateCourse, apercu
               <tbody>
                 {choisies.map((c) => (
                   <tr key={c.id} className="border-b border-line">
-                    <td className="py-2">{c.nom}</td>
-                    <td className="py-2">{numeros[c.id] ? <Plaque n={numeros[c.id]!} /> : <span className="text-sm text-mute">Numéro attribué à l’envoi</span>}</td>
-                    <td className="py-2 text-right">{Number(c.prix)} $</td>
+                    <td className="py-2 pr-2">{c.nom}</td>
+                    <td className="w-px whitespace-nowrap px-2 py-2 text-center">{numeros[c.id] ? <Plaque n={numeros[c.id]!} /> : <span className="text-xs text-mute">Attribué<br />à l’envoi</span>}</td>
+                    <td className="w-px whitespace-nowrap py-2 pl-2 text-right">{Number(c.prix)}&nbsp;$</td>
                   </tr>
                 ))}
-                <tr><td className="py-2 font-semibold">Total à payer sur place (comptant)</td><td /><td className="py-2 text-right font-semibold">{total} $</td></tr>
+                <tr><td colSpan={2} className="py-2 pr-2 font-semibold">Total à payer sur place (comptant)</td><td className="whitespace-nowrap py-2 pl-2 text-right font-semibold">{total}&nbsp;$</td></tr>
               </tbody>
             </table>
             {mineur && <Message type="alerte">Une demande d’autorisation sera envoyée à {parent.nom}. Le jour de la course, le mineur doit être accompagné d’un adulte.</Message>}

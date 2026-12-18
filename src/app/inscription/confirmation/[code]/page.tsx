@@ -55,7 +55,7 @@ async function Contenu({ params }: { params: PageProps<"/inscription/confirmatio
           </div>
         ))}
       </div>
-      <Message type="info">À payer sur place, en argent comptant : <b>{Number(i.montant_total)} $</b></Message>
+      <Message type="info">À payer sur place, en argent comptant : <b>{Number(i.montant_total)}&nbsp;$</b></Message>
       {attente && <Message type="alerte">En attente de l’autorisation parentale : {i.autorisations_parentales?.nom} a reçu un lien par courriel pour signer.</Message>}
       {i.mineur && i.autorisations_parentales?.signee && <Message type="ok">Autorisation parentale signée.</Message>}
       <p className="text-sm text-mute">Samedi 13 mars 2027 · Présente-toi entre 6 h 30 et 9 h. Pit meeting obligatoire.</p>
