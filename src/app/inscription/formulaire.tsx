@@ -321,8 +321,11 @@ export default function Formulaire({ categories, compatibles, dateCourse, apercu
               <Champ label="Nom du parent ou tuteur" value={parent.nom} onChange={setPar("nom")} />
               <Champ label="Téléphone" type="tel" value={parent.telephone} onChange={setPar("telephone")} />
               <Champ label="Courriel" type="email" value={parent.courriel} onChange={setPar("courriel")} />
-              <Champ label="Nom du 2e parent ou tuteur" facultatif value={parent.nom2} onChange={setPar("nom2")} />
-              <Champ label="Courriel du 2e parent" facultatif type="email" value={parent.courriel2} onChange={setPar("courriel2")} />
+            </div>
+            <h3 className="border-t border-line pt-4 font-semibold">2e parent ou tuteur <em className="font-normal text-mute">(facultatif)</em></h3>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <Champ label="Nom du 2e parent ou tuteur" value={parent.nom2} onChange={setPar("nom2")} />
+              <Champ label="Courriel du 2e parent" type="email" value={parent.courriel2} onChange={setPar("courriel2")} />
             </div>
           </div>
         )}
