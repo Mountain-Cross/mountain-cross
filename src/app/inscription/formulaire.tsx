@@ -8,7 +8,7 @@ import ZoneSignature from "@/components/signature";
 import { Case, Champ, champ, Message, Plaque } from "@/components/ui";
 import { CASES_DECHARGE, texteDecharge } from "@/lib/decharge";
 import { PAYS, PROVINCES_CA } from "@/lib/pays";
-import { DISCIPLINES, incompatibles, NUMERO_OK } from "@/lib/regles";
+import { cleNumero, DISCIPLINES, incompatibles, NUMERO_OK } from "@/lib/regles";
 import { numerosPris, soumettreInscription, type Parent, type Pilote } from "./actions";
 
 type Cat = { id: string; nom: string; discipline: string; niveau: string | null; groupe_course: string | null; prix: number };
@@ -111,8 +111,9 @@ export default function Formulaire({ categories, compatibles, dateCourse, apercu
   function verifier(c: Cat) {
     const v = (essai[c.id] ?? "").trim().toUpperCase();
     if (!NUMERO_OK.test(v)) return setErreur("Format refusé : 1 à 4 caractères, chiffres et lettres seulement.");
-    const autre = choisies.find((x) => x.id !== c.id && cle(x) === cle(c) && numeros[x.id] === v);
-    if (pris[c.id]?.has(v) || autre) return setErreur(`Le #${v} est déjà pris en ${c.nom}.`);
+    const autre = choisies.find((x) => x.id !== c.id && cle(x) === cle(c) && numeros[x.id] && cleNumero(numeros[x.id]!) === cleNumero(v));
+    if (pris[c.id]?.has(cleNumero(v)) || autre)
+      return setErreur(`Le #${v} n’est pas disponible en ${c.nom} (déjà pris, ou un numéro identique sans les zéros du début l’est, ex. 4 = 04 = 004).`);
     setErreur("");
     setNumeros((n) => ({ ...n, [c.id]: v }));
   }
@@ -267,7 +268,7 @@ export default function Formulaire({ categories, compatibles, dateCourse, apercu
                 </div>
               );
             })}
-            <p className="text-xs text-mute">Numéros automatiques de 0 à 999 (le plus petit libre, attribué à l’envoi). Numéro personnalisé : lettres et chiffres, unique dans la course. Les zéros au début sont conservés : 007 et 7 sont deux numéros différents.</p>
+            <p className="text-xs text-mute">Numéros automatiques de 0 à 999 (le plus petit libre, attribué à l’envoi). Numéro personnalisé : lettres et chiffres, unique dans la course. Les zéros au début sont conservés à l’affichage, mais 0004, 004, 04 et 4 comptent comme le même numéro.</p>
           </div>
         )}
 

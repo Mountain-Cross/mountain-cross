@@ -19,7 +19,7 @@ Motoneige Vieux-Pot Open, Side by side Open Vissé, 3 roues (spectacle), Minis V
 
 ## Numéros
 - Attribution automatique de 0 à 999 (plus petit numéro libre).
-- Numéro personnalisé : 1 à 4 caractères, lettres et chiffres. Les zéros en tête sont conservés (007 ≠ 7).
+- Numéro personnalisé : 1 à 4 caractères, lettres et chiffres. Les zéros en tête sont conservés à l'affichage, mais 0004, 004, 04 et 4 sont le même numéro (un seul peut être attribué).
 - Numéros uniques dans une même course (MX Pro 250/450 partagent la même plage).
 
 ## Décharge
