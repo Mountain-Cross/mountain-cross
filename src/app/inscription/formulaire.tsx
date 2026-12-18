@@ -9,12 +9,12 @@ import { Case, Champ, champ, Message, Plaque } from "@/components/ui";
 import { CASES_DECHARGE, texteDecharge } from "@/lib/decharge";
 import { PAYS, PROVINCES_CA } from "@/lib/pays";
 import { cleNumero, DISCIPLINES, incompatibles, NUMERO_OK } from "@/lib/regles";
-import { numerosPris, soumettreInscription, type Parent, type Pilote } from "./actions";
+import { numerosPris, soumettreInscription, type Parent, type Pilote, type Vehicule } from "./actions";
 
 type Cat = { id: string; nom: string; discipline: string; niveau: string | null; groupe_course: string | null; prix: number };
 type Props = { categories: Cat[]; compatibles: [string, string][]; dateCourse: string; apercu: boolean };
 
-const ETAPES = ["Pilote", "Catégories", "Numéros", "Décharge", "Parent", "Résumé"];
+const ETAPES = ["Pilote", "Catégories", "Véhicules et numéros", "Décharge", "Parent", "Résumé"];
 const age = (n: string, j: string) => {
   const [a, m, d] = n.split("-").map(Number);
   const [A, M, D] = j.split("-").map(Number);
@@ -31,6 +31,7 @@ export default function Formulaire({ categories, compatibles, dateCourse, apercu
   const [p, setP] = useState<Pilote>({ prenom: "", nom: "", date_naissance: "", adresse: "", code_postal: "", pays: "CA", ville: "", province: "QC", telephone: "", courriel: "", urgence_nom: "", urgence_tel: "", club: "", commanditaire: "" });
   const [choix, setChoix] = useState<string[]>([]);
   const [numeros, setNumeros] = useState<Record<string, string | null>>({}); // null = automatique
+  const [vehicules, setVehicules] = useState<Record<string, Vehicule>>({});
   const [pris, setPris] = useState<Record<string, Set<string>>>({});
   const [essai, setEssai] = useState<Record<string, string>>({});
   const [plage, setPlage] = useState<Record<string, number>>({});
@@ -50,14 +51,14 @@ export default function Formulaire({ categories, compatibles, dateCourse, apercu
     try {
       const b = JSON.parse(sessionStorage.getItem("mc-inscription") ?? "null");
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      if (b) { setEtape(b.etape); setP(b.p); setChoix(b.choix); setNumeros(b.numeros); setCases(b.cases); setNomTape(b.nomTape); setParent(b.parent); setGuide(b.guide); }
+      if (b) { setEtape(b.etape); setP(b.p); setChoix(b.choix); setNumeros(b.numeros); setVehicules(b.vehicules ?? {}); setCases(b.cases); setNomTape(b.nomTape); setParent(b.parent); setGuide(b.guide); }
     } catch {}
     charge.current = true;
   }, []);
   useEffect(() => {
     if (!charge.current) return;
-    sessionStorage.setItem("mc-inscription", JSON.stringify({ etape, p, choix, numeros, cases, nomTape, parent, guide }));
-  }, [etape, p, choix, numeros, cases, nomTape, parent, guide]);
+    sessionStorage.setItem("mc-inscription", JSON.stringify({ etape, p, choix, numeros, vehicules, cases, nomTape, parent, guide }));
+  }, [etape, p, choix, numeros, vehicules, cases, nomTape, parent, guide]);
 
   const a = p.date_naissance ? age(p.date_naissance, dateCourse) : null;
   const mineur = a !== null && a < 18;
@@ -70,10 +71,15 @@ export default function Formulaire({ categories, compatibles, dateCourse, apercu
     [p, mineur, parent],
   );
 
+  const vehiculeOk = (v?: Vehicule) => !!v && !!v.marque.trim() && !!v.modele.trim() && !!v.cylindree.trim();
+  const setVeh = (id: string, k: keyof Vehicule, val: string) =>
+    setVehicules((x) => ({ ...x, [id]: { ...(x[id] ?? { marque: "", modele: "", cylindree: "" }), [k]: val } }));
+  const texteVeh = (v?: Vehicule) => (v ? [v.marque, v.modele, v.cylindree].map((t) => t.trim()).filter(Boolean).join(" ") : "");
+
   const etapeOk = [
     ["prenom", "nom", "date_naissance", "adresse", "ville", "province", "code_postal", "pays", "telephone", "courriel", "urgence_nom", "urgence_tel"].every((k) => p[k as keyof Pilote].trim()) && /\S+@\S+\.\S+/.test(p.courriel) && a !== null && a >= 3 && a < 100,
     choix.length > 0,
-    choix.every((id) => id in numeros),
+    choix.every((id) => id in numeros && vehiculeOk(vehicules[id])),
     CASES_DECHARGE.every(([k]) => cases[k]) && nomTape.trim().length >= 3,
     !mineur || (parent.nom.trim() && parent.telephone.trim() && /\S+@\S+\.\S+/.test(parent.courriel)),
     guide,
@@ -122,7 +128,7 @@ export default function Formulaire({ categories, compatibles, dateCourse, apercu
     setErreur("");
     demarrer(async () => {
       const r = await soumettreInscription({
-        pilote: p, choix: choix.map((id) => ({ categorie_id: id, numero: numeros[id] ?? null })),
+        pilote: p, choix: choix.map((id) => ({ categorie_id: id, numero: numeros[id] ?? null, vehicule: vehicules[id] ?? { marque: "", modele: "", cylindree: "" } })),
         cases, nom_tape: nomTape, dessin, parent: mineur ? parent : null, guide_lu: guide, piege,
       });
       if (r.ok) { sessionStorage.removeItem("mc-inscription"); router.push(`/inscription/confirmation/${r.code}`); }
@@ -229,7 +235,8 @@ export default function Formulaire({ categories, compatibles, dateCourse, apercu
 
         {etape === 2 && (
           <div className="flex flex-col gap-4">
-            <h2 className="text-lg font-semibold">Choisis tes numéros</h2>
+            <h2 className="text-lg font-semibold">Véhicules et numéros</h2>
+            <p className="text-sm text-mute">Pour chaque catégorie, indique le véhicule utilisé et choisis ton numéro.</p>
             {choisies.map((c) => {
               const ps = pris[c.id];
               const libre = ps ? premierLibre(ps) : null;
@@ -241,6 +248,20 @@ export default function Formulaire({ categories, compatibles, dateCourse, apercu
                     <h3 className="font-medium">{c.nom}</h3>
                     {c.id in numeros ? (cur ? <Plaque n={cur} /> : <span className="flex items-center gap-2 text-xs text-blue">{libre ? <Plaque n={libre} /> : null} automatique</span>) : <span className="text-xs text-amber-600">Aucun numéro choisi</span>}
                   </div>
+                  <div className="mt-3 grid gap-2 sm:grid-cols-3">
+                    <Champ label="Marque" value={vehicules[c.id]?.marque ?? ""} onChange={(e) => setVeh(c.id, "marque", e.target.value)} placeholder="ex. Yamaha" />
+                    <Champ label="Modèle" value={vehicules[c.id]?.modele ?? ""} onChange={(e) => setVeh(c.id, "modele", e.target.value)} placeholder="ex. YZ450F" />
+                    <Champ label="Cylindrée (cc)" value={vehicules[c.id]?.cylindree ?? ""} onChange={(e) => setVeh(c.id, "cylindree", e.target.value)} placeholder="ex. 450" inputMode="numeric" />
+                  </div>
+                  {!vehiculeOk(vehicules[c.id]) && choisies.some((x) => x.id !== c.id && vehiculeOk(vehicules[x.id])) && (
+                    <div className="mt-2 flex flex-wrap gap-2 text-xs">
+                      {choisies.filter((x) => x.id !== c.id && vehiculeOk(vehicules[x.id])).map((x) => (
+                        <button type="button" key={x.id} onClick={() => setVehicules((v) => ({ ...v, [c.id]: { ...v[x.id] } }))} className="rounded border border-line px-2 py-1">
+                          Même véhicule qu’en {x.nom} ({texteVeh(vehicules[x.id])})
+                        </button>
+                      ))}
+                    </div>
+                  )}
                   <div className="mt-3 flex flex-wrap items-end gap-2">
                     <button type="button" onClick={() => setNumeros((n) => ({ ...n, [c.id]: null }))} className="rounded-lg bg-blue px-3 py-2 text-sm font-semibold text-white">
                       Attribuer automatiquement
@@ -313,7 +334,7 @@ export default function Formulaire({ categories, compatibles, dateCourse, apercu
               <tbody>
                 {choisies.map((c) => (
                   <tr key={c.id} className="border-b border-line">
-                    <td className="py-2 pr-2">{c.nom}</td>
+                    <td className="py-2 pr-2">{c.nom}{vehicules[c.id] && <span className="block text-xs text-mute">{texteVeh(vehicules[c.id])}{vehicules[c.id].cylindree.trim() && /^\d+$/.test(vehicules[c.id].cylindree.trim()) ? " cc" : ""}</span>}</td>
                     <td className="w-px whitespace-nowrap px-2 py-2 text-center">{numeros[c.id] ? <Plaque n={numeros[c.id]!} /> : pris[c.id] && premierLibre(pris[c.id]) ? <Plaque n={premierLibre(pris[c.id])!} /> : <span className="text-xs text-mute">…</span>}</td>
                     <td className="w-px whitespace-nowrap py-2 pl-2 text-right">{Number(c.prix)}&nbsp;$</td>
                   </tr>

@@ -19,10 +19,11 @@ export type Pilote = {
   prenom: string; nom: string; date_naissance: string; adresse: string; code_postal: string; pays: string; ville: string; province: string;
   telephone: string; courriel: string; urgence_nom: string; urgence_tel: string; club: string; commanditaire: string;
 };
+export type Vehicule = { marque: string; modele: string; cylindree: string };
 export type Parent = { nom: string; telephone: string; courriel: string; nom2: string; courriel2: string };
 export type Envoi = {
   pilote: Pilote;
-  choix: { categorie_id: string; numero: string | null }[];
+  choix: { categorie_id: string; numero: string | null; vehicule: Vehicule }[];
   cases: Record<string, boolean>;
   nom_tape: string;
   dessin: string | null;
@@ -73,6 +74,9 @@ export async function soumettreInscription(e: Envoi): Promise<Reponse> {
     return { ok: false, message: `${a.cat!.nom} et ${b.cat!.nom} ne peuvent pas être combinées.` };
   for (const c of choisies) if (c.numero && !NUMERO_OK.test(c.numero.toUpperCase()))
     return { ok: false, message: `Numéro invalide pour ${c.cat!.nom}.` };
+  const vehicules = choisies.map((c) => ({ marque: txt(c.vehicule?.marque, 40), modele: txt(c.vehicule?.modele, 60), cylindree: txt(c.vehicule?.cylindree, 20) }));
+  const iv = vehicules.findIndex((v) => !v.marque || !v.modele || !v.cylindree);
+  if (iv >= 0) return { ok: false, message: `Indique la marque, le modèle et la cylindrée du véhicule pour ${choisies[iv].cat!.nom}.` };
 
   // Décharge
   if (!CASES_DECHARGE.every(([k]) => e.cases[k] === true)) return { ok: false, message: "Coche toutes les cases de la décharge." };
@@ -103,7 +107,7 @@ export async function soumettreInscription(e: Envoi): Promise<Reponse> {
       pilote: p,
       test,
       parent,
-      choix: choisies.map((c) => ({ categorie_id: c.categorie_id, numero: c.numero ? c.numero.toUpperCase() : null })),
+      choix: choisies.map((c, i) => ({ categorie_id: c.categorie_id, numero: c.numero ? c.numero.toUpperCase() : null, ...vehicules[i] })),
       signature: {
         nom_tape: nomTape, cases: e.cases, dessin, version: VERSION_DECHARGE,
         texte_sha256: createHash("sha256").update(texte).digest("hex"),
@@ -129,11 +133,11 @@ export async function soumettreInscription(e: Envoi): Promise<Reponse> {
   // Courriels (un échec n'annule pas l'inscription)
   const { data: lignes } = await createAdminClient()
     .from("inscription_categories")
-    .select("numero, prix, categories(nom)")
+    .select("numero, prix, marque, modele, cylindree, categories(nom)")
     .eq("inscription_id", (data as { inscription_id: string }[])[0].inscription_id)
-    .returns<{ numero: string; prix: number; categories: { nom: string } }[]>();
+    .returns<{ numero: string; prix: number; marque: string | null; modele: string | null; cylindree: string | null; categories: { nom: string } }[]>();
   const total = (lignes ?? []).reduce((s, l) => s + Number(l.prix), 0);
-  const liste = (lignes ?? []).map((l) => `<li>${echapper(l.categories.nom)} : <b>#${echapper(l.numero)}</b></li>`).join("");
+  const liste = (lignes ?? []).map((l) => `<li>${echapper(l.categories.nom)} : <b>#${echapper(l.numero)}</b>${l.marque ? ` (${echapper([l.marque, l.modele, l.cylindree && /^\d+$/.test(l.cylindree) ? `${l.cylindree} cc` : l.cylindree].filter(Boolean).join(" "))})` : ""}</li>`).join("");
   const lienConf = `${origine}/inscription/confirmation/${res.code}`;
   const qr = (await QRCode.toBuffer(`https://mountain-cross.ca/q/${res.code}`, { width: 300, margin: 1 })).toString("base64");
   await envoyerCourriel(

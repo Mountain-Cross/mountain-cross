@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Inscriptions" };
 type Ligne = {
   id: string; code: string; prenom: string; nom: string; date_naissance: string; ville: string; province: string; pays: string;
   telephone: string; courriel: string; mineur: boolean; montant_total: number; statut_paiement: string; test: boolean; created_at: string;
-  inscription_categories: { numero: string; categories: { nom: string } }[];
+  inscription_categories: { numero: string; marque: string | null; modele: string | null; cylindree: string | null; categories: { nom: string } }[];
   autorisations_parentales: { nom: string; signee: boolean } | null;
   signatures: { signataire: string }[];
 };
@@ -33,7 +33,7 @@ async function Contenu({ searchParams }: { searchParams: PageProps<"/admin/inscr
   const { data: ed } = await supabase.from("editions").select("id").eq("active", true).maybeSingle();
   const { data } = await supabase
     .from("inscriptions")
-    .select("id, code, prenom, nom, date_naissance, ville, province, pays, telephone, courriel, mineur, montant_total, statut_paiement, test, created_at, inscription_categories(numero, categories(nom)), autorisations_parentales(nom, signee), signatures(signataire)")
+    .select("id, code, prenom, nom, date_naissance, ville, province, pays, telephone, courriel, mineur, montant_total, statut_paiement, test, created_at, inscription_categories(numero, marque, modele, cylindree, categories(nom)), autorisations_parentales(nom, signee), signatures(signataire)")
     .eq("edition_id", ed?.id ?? "")
     .order("created_at", { ascending: false })
     .returns<Ligne[]>();
@@ -82,7 +82,7 @@ async function Contenu({ searchParams }: { searchParams: PageProps<"/admin/inscr
             </div>
             <div className="mt-2 flex flex-wrap items-center gap-3">
               {i.inscription_categories.map((c) => (
-                <span key={c.categories.nom} className="flex items-center gap-1 text-xs"><Plaque n={c.numero} /> {c.categories.nom}</span>
+                <span key={c.categories.nom} className="flex items-center gap-1 text-xs"><Plaque n={c.numero} /> {c.categories.nom}{c.marque && <span className="text-mute"> · {[c.marque, c.modele, c.cylindree && /^\d+$/.test(c.cylindree) ? `${c.cylindree} cc` : c.cylindree].filter(Boolean).join(" ")}</span>}</span>
               ))}
             </div>
             <p className="mt-2 text-xs">

@@ -90,7 +90,7 @@ export function FormCategorie({ c }: { c: Categorie }) {
           <legend>1er / 2e / 3e (%)</legend>
           <div className="flex gap-1">
             {[0, 1, 2].map((i) => (
-              <input key={i} name={`p${i + 1}`} type="number" min="0" max="100" defaultValue={c.partage[i] ?? 0} className={`${champ} w-12`} aria-label={`Part ${i + 1}`} />
+              <input key={i} name={`p${i + 1}`} type="number" min="0" max="100" defaultValue={c.partage[i] ?? 0} className={`${champ} w-16`} aria-label={`Part ${i + 1}`} />
             ))}
           </div>
         </fieldset>
