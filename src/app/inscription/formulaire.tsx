@@ -86,7 +86,7 @@ export default function Formulaire({ categories, compatibles, dateCourse, apercu
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (etape === 2) chargerPris();
+    if (etape >= 2 && choix.some((id) => !pris[id])) chargerPris();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [etape]);
 
@@ -239,7 +239,7 @@ export default function Formulaire({ categories, compatibles, dateCourse, apercu
                 <div key={c.id} className="rounded-lg border border-line p-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="font-medium">{c.nom}</h3>
-                    {c.id in numeros ? (cur ? <Plaque n={cur} /> : <span className="text-sm text-blue">{libre ? `#${libre} (attribué automatiquement)` : "Attribué automatiquement"}</span>) : <span className="text-xs text-amber-600">Aucun numéro choisi</span>}
+                    {c.id in numeros ? (cur ? <Plaque n={cur} /> : <span className="flex items-center gap-2 text-xs text-blue">{libre ? <Plaque n={libre} /> : null} automatique</span>) : <span className="text-xs text-amber-600">Aucun numéro choisi</span>}
                   </div>
                   <div className="mt-3 flex flex-wrap items-end gap-2">
                     <button type="button" onClick={() => setNumeros((n) => ({ ...n, [c.id]: null }))} className="rounded-lg bg-blue px-3 py-2 text-sm font-semibold text-white">
@@ -314,7 +314,7 @@ export default function Formulaire({ categories, compatibles, dateCourse, apercu
                 {choisies.map((c) => (
                   <tr key={c.id} className="border-b border-line">
                     <td className="py-2 pr-2">{c.nom}</td>
-                    <td className="w-px whitespace-nowrap px-2 py-2 text-center">{numeros[c.id] ? <Plaque n={numeros[c.id]!} /> : <span className="text-xs text-mute">Attribué<br />à l’envoi</span>}</td>
+                    <td className="w-px whitespace-nowrap px-2 py-2 text-center">{numeros[c.id] ? <Plaque n={numeros[c.id]!} /> : pris[c.id] && premierLibre(pris[c.id]) ? <Plaque n={premierLibre(pris[c.id])!} /> : <span className="text-xs text-mute">…</span>}</td>
                     <td className="w-px whitespace-nowrap py-2 pl-2 text-right">{Number(c.prix)}&nbsp;$</td>
                   </tr>
                 ))}
