@@ -37,7 +37,12 @@ export default async function Cadre({
       <header className="bg-night text-white">
         <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3">
           <h1 className="font-bold">Mountain Cross · Administration</h1>
-          <form action={deconnexion} className="flex items-center gap-3 text-sm">
+          <form action={deconnexion} className="flex flex-wrap items-center gap-3 text-sm">
+            {admin && (
+              <Link href="/inscription" className="rounded-md bg-blue px-3 py-1 font-semibold text-white">
+                Simuler une inscription
+              </Link>
+            )}
             <span className="text-white/70">
               {auth.user.email}
               {membre && ` · ${ROLES[membre.role]}`}
