@@ -1,12 +1,12 @@
-export const champ = "w-full rounded-lg border border-line bg-card px-3 py-2 text-base";
+export const champ = "block w-full min-w-0 max-w-full appearance-none rounded-lg border border-line bg-card px-3 py-2 text-base [&::-webkit-date-and-time-value]:text-left";
 
 export function Champ({
   label, facultatif, ...props
 }: { label: string; facultatif?: boolean } & React.InputHTMLAttributes<HTMLInputElement>) {
   return (
-    <label className="flex flex-col gap-1 text-sm font-medium">
+    <label className="flex min-w-0 flex-col gap-1 text-sm font-medium">
       <span>{label}{facultatif && <em className="font-normal text-mute"> (facultatif)</em>}</span>
-      <input className={champ} {...props} />
+      <input className={`${champ} ${props.type === "date" ? "min-h-[2.75rem]" : ""}`} {...props} />
     </label>
   );
 }

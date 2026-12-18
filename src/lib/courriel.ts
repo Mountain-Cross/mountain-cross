@@ -18,7 +18,9 @@ export const bouton = (href: string, texte: string) =>
   `<p style="text-align:center;margin:24px 0"><a href="${href}" style="background:#1e8bff;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none;font-weight:bold">${texte}</a></p>`;
 
 // Envoie un courriel par Resend. Ne lance jamais d'erreur : un échec d'envoi ne doit pas bloquer l'inscription.
-export async function envoyerCourriel(a: string, sujet: string, html: string): Promise<boolean> {
+export type PieceJointe = { filename: string; content: string; content_id?: string };
+
+export async function envoyerCourriel(a: string, sujet: string, html: string, pieces?: PieceJointe[]): Promise<boolean> {
   const cle = process.env.RESEND_API_KEY;
   if (!cle) {
     console.warn("RESEND_API_KEY absente : courriel non envoyé");
@@ -28,7 +30,7 @@ export async function envoyerCourriel(a: string, sujet: string, html: string): P
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${cle}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: EXPEDITEUR, to: [a], subject: sujet, html }),
+      body: JSON.stringify({ from: EXPEDITEUR, to: [a], subject: sujet, html, ...(pieces ? { attachments: pieces } : {}) }),
     });
     if (!r.ok) console.error("Envoi Resend refusé", r.status);
     return r.ok;

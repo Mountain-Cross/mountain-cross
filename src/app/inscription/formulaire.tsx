@@ -6,6 +6,7 @@ import { useMemo, useState, useTransition } from "react";
 import ZoneSignature from "@/components/signature";
 import { Case, Champ, champ, Message, Plaque } from "@/components/ui";
 import { CASES_DECHARGE, texteDecharge } from "@/lib/decharge";
+import { PAYS, PROVINCES_CA } from "@/lib/pays";
 import { DISCIPLINES, incompatibles, NUMERO_OK } from "@/lib/regles";
 import { numerosPris, soumettreInscription, type Parent, type Pilote } from "./actions";
 
@@ -26,7 +27,7 @@ const premierLibre = (pris: Set<string>) => {
 export default function Formulaire({ categories, compatibles, dateCourse, apercu }: Props) {
   const router = useRouter();
   const [etape, setEtape] = useState(0);
-  const [p, setP] = useState<Pilote>({ prenom: "", nom: "", date_naissance: "", ville: "", province: "QC", telephone: "", courriel: "", urgence_nom: "", urgence_tel: "", club: "", commanditaire: "" });
+  const [p, setP] = useState<Pilote>({ prenom: "", nom: "", date_naissance: "", adresse: "", code_postal: "", pays: "CA", ville: "", province: "QC", telephone: "", courriel: "", urgence_nom: "", urgence_tel: "", club: "", commanditaire: "" });
   const [choix, setChoix] = useState<string[]>([]);
   const [numeros, setNumeros] = useState<Record<string, string | null>>({}); // null = automatique
   const [pris, setPris] = useState<Record<string, Set<string>>>({});
@@ -53,7 +54,7 @@ export default function Formulaire({ categories, compatibles, dateCourse, apercu
   );
 
   const etapeOk = [
-    ["prenom", "nom", "date_naissance", "ville", "telephone", "courriel", "urgence_nom", "urgence_tel"].every((k) => p[k as keyof Pilote].trim()) && /\S+@\S+\.\S+/.test(p.courriel) && a !== null && a >= 3 && a < 100,
+    ["prenom", "nom", "date_naissance", "adresse", "ville", "province", "code_postal", "pays", "telephone", "courriel", "urgence_nom", "urgence_tel"].every((k) => p[k as keyof Pilote].trim()) && /\S+@\S+\.\S+/.test(p.courriel) && a !== null && a >= 3 && a < 100,
     choix.length > 0,
     choix.every((id) => id in numeros),
     CASES_DECHARGE.every(([k]) => cases[k]) && nomTape.trim().length >= 3,
@@ -132,12 +133,26 @@ export default function Formulaire({ categories, compatibles, dateCourse, apercu
               <Champ label="Prénom" value={p.prenom} onChange={set("prenom")} autoComplete="given-name" />
               <Champ label="Nom" value={p.nom} onChange={set("nom")} autoComplete="family-name" />
               <Champ label="Date de naissance" type="date" value={p.date_naissance} onChange={set("date_naissance")} />
+              <div className="sm:col-span-2">
+                <Champ label="Adresse" value={p.adresse} onChange={set("adresse")} autoComplete="street-address" />
+              </div>
               <Champ label="Ville" value={p.ville} onChange={set("ville")} autoComplete="address-level2" />
-              <label className="flex flex-col gap-1 text-sm font-medium">Province
-                <select className={champ} value={p.province} onChange={set("province")}>
-                  {["QC", "ON", "NB", "Autre"].map((x) => <option key={x}>{x}</option>)}
+              <label className="flex min-w-0 flex-col gap-1 text-sm font-medium">Pays
+                <select className={champ} value={p.pays} autoComplete="country"
+                  onChange={(e) => setP({ ...p, pays: e.target.value, province: e.target.value === "CA" ? "QC" : "" })}>
+                  {PAYS.map(([c, n]) => <option key={c} value={c}>{n}</option>)}
                 </select>
               </label>
+              {p.pays === "CA" ? (
+                <label className="flex min-w-0 flex-col gap-1 text-sm font-medium">Province ou territoire
+                  <select className={champ} value={p.province} onChange={set("province")} autoComplete="address-level1">
+                    {PROVINCES_CA.map(([c, n]) => <option key={c} value={c}>{n}</option>)}
+                  </select>
+                </label>
+              ) : (
+                <Champ label="Province, État ou région" value={p.province} onChange={set("province")} autoComplete="address-level1" />
+              )}
+              <Champ label="Code postal" value={p.code_postal} onChange={set("code_postal")} autoComplete="postal-code" />
               <Champ label="Téléphone" type="tel" value={p.telephone} onChange={set("telephone")} autoComplete="tel" />
               <Champ label="Courriel" type="email" value={p.courriel} onChange={set("courriel")} autoComplete="email" />
               <Champ label="Contact d’urgence (nom)" value={p.urgence_nom} onChange={set("urgence_nom")} />
@@ -201,7 +216,7 @@ export default function Formulaire({ categories, compatibles, dateCourse, apercu
                 <div key={c.id} className="rounded-lg border border-line p-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="font-medium">{c.nom}</h3>
-                    {c.id in numeros ? (cur ? <Plaque n={cur} /> : <span className="text-sm text-blue">Automatique{libre ? ` (#${libre} prévu)` : ""}</span>) : <span className="text-xs text-amber-600">Aucun numéro choisi</span>}
+                    {c.id in numeros ? (cur ? <Plaque n={cur} /> : <span className="text-sm text-blue">{libre ? `#${libre} (attribué automatiquement)` : "Attribué automatiquement"}</span>) : <span className="text-xs text-amber-600">Aucun numéro choisi</span>}
                   </div>
                   <div className="mt-3 flex flex-wrap items-end gap-2">
                     <button type="button" onClick={() => setNumeros((n) => ({ ...n, [c.id]: null }))} className="rounded-lg bg-blue px-3 py-2 text-sm font-semibold text-white">
@@ -276,7 +291,7 @@ export default function Formulaire({ categories, compatibles, dateCourse, apercu
                 {choisies.map((c) => (
                   <tr key={c.id} className="border-b border-line">
                     <td className="py-2">{c.nom}</td>
-                    <td className="py-2">{numeros[c.id] ? <Plaque n={numeros[c.id]!} /> : <span className="text-blue">Automatique</span>}</td>
+                    <td className="py-2">{numeros[c.id] ? <Plaque n={numeros[c.id]!} /> : <span className="text-sm text-mute">Numéro attribué à l’envoi</span>}</td>
                     <td className="py-2 text-right">{Number(c.prix)} $</td>
                   </tr>
                 ))}

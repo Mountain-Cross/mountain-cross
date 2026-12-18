@@ -2,6 +2,7 @@
 
 import { createHash } from "node:crypto";
 import { headers } from "next/headers";
+import QRCode from "qrcode";
 import { bouton, echapper, envoyerCourriel, gabarit } from "@/lib/courriel";
 import { CASES_DECHARGE, texteDecharge, VERSION_DECHARGE } from "@/lib/decharge";
 import { ageAuJour, chargerEditionActive, etatInscriptions } from "@/lib/edition";
@@ -15,7 +16,7 @@ export async function numerosPris(categorieId: string): Promise<string[]> {
 }
 
 export type Pilote = {
-  prenom: string; nom: string; date_naissance: string; ville: string; province: string;
+  prenom: string; nom: string; date_naissance: string; adresse: string; code_postal: string; pays: string; ville: string; province: string;
   telephone: string; courriel: string; urgence_nom: string; urgence_tel: string; club: string; commanditaire: string;
 };
 export type Parent = { nom: string; telephone: string; courriel: string; nom2: string; courriel2: string };
@@ -51,15 +52,17 @@ export async function soumettreInscription(e: Envoi): Promise<Reponse> {
 
   const p: Pilote = {
     prenom: txt(e.pilote.prenom, 60), nom: txt(e.pilote.nom, 60), date_naissance: txt(e.pilote.date_naissance, 10),
+    adresse: txt(e.pilote.adresse, 160), code_postal: txt(e.pilote.code_postal, 12).toUpperCase(), pays: txt(e.pilote.pays, 2).toUpperCase(),
     ville: txt(e.pilote.ville, 80), province: txt(e.pilote.province, 10), telephone: txt(e.pilote.telephone, 30),
     courriel: txt(e.pilote.courriel, 120).toLowerCase(), urgence_nom: txt(e.pilote.urgence_nom, 80),
     urgence_tel: txt(e.pilote.urgence_tel, 30), club: txt(e.pilote.club, 80), commanditaire: txt(e.pilote.commanditaire, 80),
   };
-  const requis: (keyof Pilote)[] = ["prenom", "nom", "date_naissance", "ville", "province", "telephone", "courriel", "urgence_nom", "urgence_tel"];
+  const requis: (keyof Pilote)[] = ["prenom", "nom", "date_naissance", "adresse", "code_postal", "pays", "ville", "province", "telephone", "courriel", "urgence_nom", "urgence_tel"];
   if (requis.some((k) => !p[k])) return { ok: false, message: "Des renseignements obligatoires sont manquants." };
   if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date_naissance)) return { ok: false, message: "Date de naissance invalide." };
   const age = ageAuJour(p.date_naissance, edition.date_course);
   if (age < 3 || age > 100) return { ok: false, message: "Date de naissance invalide." };
+  if (!/^[A-Z]{2}$/.test(p.pays)) return { ok: false, message: "Pays invalide." };
   if (!COURRIEL_OK.test(p.courriel)) return { ok: false, message: "Courriel invalide." };
   const mineur = age < 18;
 
@@ -132,6 +135,7 @@ export async function soumettreInscription(e: Envoi): Promise<Reponse> {
   const total = (lignes ?? []).reduce((s, l) => s + Number(l.prix), 0);
   const liste = (lignes ?? []).map((l) => `<li>${echapper(l.categories.nom)} : <b>#${echapper(l.numero)}</b></li>`).join("");
   const lienConf = `${origine}/inscription/confirmation/${res.code}`;
+  const qr = (await QRCode.toBuffer(`https://mountain-cross.ca/q/${res.code}`, { width: 300, margin: 1 })).toString("base64");
   await envoyerCourriel(
     p.courriel,
     `${test ? "[TEST] " : ""}Ton inscription au ${edition.numero}e Mountain Cross`,
@@ -139,8 +143,12 @@ export async function soumettreInscription(e: Envoi): Promise<Reponse> {
 <p>Montant à payer sur place, en argent comptant : <b>${total} $</b>.</p>
 ${mineur ? `<p><b>Important :</b> ${echapper(parent!.nom)} doit signer l’autorisation parentale à partir du lien envoyé par courriel. Ton inscription reste en attente d’ici là.</p>` : ""}
 <p>Samedi 13 mars 2027, ${echapper(edition.lieu)}. Présente-toi entre 6 h 30 et 9 h pour confirmer ta présence et payer. Pit meeting obligatoire. Numéro bien visible d’environ 6 po, de couleur contrastante.</p>
-${bouton(lienConf, "Voir mon inscription et mon code QR")}
+<p style="text-align:center;margin:20px 0 4px"><img src="cid:qr-inscription" width="200" height="200" alt="Code QR ${res.code}" style="display:inline-block"></p>
+<p style="text-align:center;margin:0;font-family:monospace;font-size:16px"><b>${res.code}</b></p>
+<p style="text-align:center;font-size:13px;color:#4f5d72">Présente ce code QR à l’accueil des pilotes.</p>
+${bouton(lienConf, "Voir mon inscription en ligne")}
 <p>Relis le <a href="${origine}/guide">guide du participant</a> avant la course.</p>`),
+    [{ filename: `qr-${res.code}.png`, content: qr, content_id: "qr-inscription" }],
   );
   if (mineur && res.jeton) await envoyerDemandeParent(origine, res.jeton, p.prenom, `${p.prenom} ${p.nom}`, parent!, test);
   return { ok: true, code: res.code };
