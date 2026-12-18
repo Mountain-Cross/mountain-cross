@@ -8,6 +8,7 @@ export type Role = keyof typeof ROLES;
 
 const ONGLETS = [
   { href: "/admin", id: "edition", titre: "Édition et catégories" },
+  { href: "/admin/inscriptions", id: "inscriptions", titre: "Inscriptions" },
   { href: "/admin/membres", id: "membres", titre: "Membres" },
   { href: "/admin/journal", id: "journal", titre: "Journal" },
 ] as const;
