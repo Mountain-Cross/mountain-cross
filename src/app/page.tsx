@@ -1,10 +1,11 @@
 import Image from "next/image";
+import Link from "next/link";
 import { EDITION } from "@/lib/evenement";
 
 const sections = [
-  { titre: "Inscription", texte: "Inscription en ligne des coureurs et signature de la décharge." },
-  { titre: "Guide du participant", texte: "Règlements, catégories, staging et déroulement de la journée." },
-  { titre: "Résultats", texte: "Classements en direct le jour de la course." },
+  { titre: "Inscription", texte: "Inscription en ligne des coureurs et signature de la décharge.", lien: undefined },
+  { titre: "Guide du participant", texte: "Règlements, catégories, staging et déroulement de la journée.", lien: "/guide" },
+  { titre: "Résultats", texte: "Classements en direct le jour de la course.", lien: undefined },
 ];
 
 export default function Accueil() {
@@ -36,13 +37,17 @@ export default function Accueil() {
           <div key={s.titre} className="rounded-xl border border-line bg-card p-5">
             <h2 className="font-semibold">{s.titre}</h2>
             <p className="mt-1 text-sm text-mute">{s.texte}</p>
-            <p className="mt-3 text-xs font-medium text-blue">Bientôt disponible</p>
+            {s.lien ? (
+              <Link href={s.lien} className="mt-3 inline-block text-sm font-semibold text-blue underline">Lire le guide</Link>
+            ) : (
+              <p className="mt-3 text-xs font-medium text-blue">Bientôt disponible</p>
+            )}
           </div>
         ))}
       </section>
 
       <footer className="border-t border-line py-6 text-center text-xs text-mute">
-        © {EDITION.annee} {EDITION.organisation}
+        © {EDITION.annee} {EDITION.organisation} · <Link href="/confidentialite" className="underline">Confidentialité</Link>
       </footer>
     </main>
   );

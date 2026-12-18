@@ -27,3 +27,21 @@ body {
   background: var(--bg);
   color: var(--ink);
 }
+
+/* Contenu riche (guide, décharge) */
+.contenu .af { color: light-dark(#0a62c9, #5cb0ff); }
+.contenu .note { color: var(--mute); font-size: 0.85em; }
+.contenu p { margin: 0 0 0.7em; }
+.contenu ol, .contenu ul { padding-left: 1.4em; margin: 0 0 0.7em; }
+.contenu ol { list-style: decimal; } .contenu ol[type="a"] { list-style: lower-alpha; } .contenu ul { list-style: disc; }
+.contenu li { margin-bottom: 0.3em; }
+.contenu table { border-collapse: collapse; width: 100%; margin: 0.5em 0 1em; font-size: 0.9em; }
+.contenu th, .contenu td { border: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: top; }
+.contenu th { background: color-mix(in srgb, var(--line) 35%, transparent); }
+.contenu h3 { font-weight: 600; margin: 0.4em 0; } .contenu h4 { font-weight: 600; }
+.contenu .grid { display: grid; gap: 10px; } .contenu .g2 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } .contenu .g3 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.contenu .card { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--card); }
+.contenu .card p { margin: 0; color: var(--mute); font-size: 0.92em; }
+.contenu .flags { display: grid; gap: 10px; } .contenu .flag { display: flex; gap: 12px; align-items: flex-start; }
+.contenu .flag p { margin: 0; color: var(--mute); }
+.contenu .fl { flex: none; width: 44px; height: 30px; border-radius: 4px; border: 1px solid var(--line); display: grid; place-items: center; font-weight: 800; color: #111; }
