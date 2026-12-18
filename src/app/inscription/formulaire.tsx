@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useState, useTransition } from "react";
+import { useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { GUIDE } from "@/lib/guide";
 import ZoneSignature from "@/components/signature";
 import { Case, Champ, champ, Message, Plaque } from "@/components/ui";
 import { CASES_DECHARGE, texteDecharge } from "@/lib/decharge";
@@ -41,6 +42,22 @@ export default function Formulaire({ categories, compatibles, dateCourse, apercu
   const [piege, setPiege] = useState("");
   const [erreur, setErreur] = useState("");
   const [envoi, demarrer] = useTransition();
+  const [guideOuvert, setGuideOuvert] = useState(false);
+
+  // Brouillon conservé dans l'onglet (sessionStorage) : rien n'est perdu si la page est quittée ou rechargée.
+  const charge = useRef(false);
+  useEffect(() => {
+    try {
+      const b = JSON.parse(sessionStorage.getItem("mc-inscription") ?? "null");
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      if (b) { setEtape(b.etape); setP(b.p); setChoix(b.choix); setNumeros(b.numeros); setCases(b.cases); setNomTape(b.nomTape); setParent(b.parent); setGuide(b.guide); }
+    } catch {}
+    charge.current = true;
+  }, []);
+  useEffect(() => {
+    if (!charge.current) return;
+    sessionStorage.setItem("mc-inscription", JSON.stringify({ etape, p, choix, numeros, cases, nomTape, parent, guide }));
+  }, [etape, p, choix, numeros, cases, nomTape, parent, guide]);
 
   const a = p.date_naissance ? age(p.date_naissance, dateCourse) : null;
   const mineur = a !== null && a < 18;
@@ -67,11 +84,16 @@ export default function Formulaire({ categories, compatibles, dateCourse, apercu
     setPris(Object.fromEntries(res));
   }
 
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (etape === 2) chargerPris();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [etape]);
+
   function suivant() {
     setErreur("");
     let n = etape + 1;
     if (n === 4 && !mineur) n = 5;
-    if (n === 2) chargerPris();
     setEtape(n);
     window.scrollTo({ top: 0 });
   }
@@ -102,7 +124,7 @@ export default function Formulaire({ categories, compatibles, dateCourse, apercu
         pilote: p, choix: choix.map((id) => ({ categorie_id: id, numero: numeros[id] ?? null })),
         cases, nom_tape: nomTape, dessin, parent: mineur ? parent : null, guide_lu: guide, piege,
       });
-      if (r.ok) router.push(`/inscription/confirmation/${r.code}`);
+      if (r.ok) { sessionStorage.removeItem("mc-inscription"); router.push(`/inscription/confirmation/${r.code}`); }
       else setErreur(r.message);
     });
   }
@@ -300,7 +322,7 @@ export default function Formulaire({ categories, compatibles, dateCourse, apercu
             </table>
             {mineur && <Message type="alerte">Une demande d’autorisation sera envoyée à {parent.nom}. Le jour de la course, le mineur doit être accompagné d’un adulte.</Message>}
             <Case coche={guide} onChange={setGuide}>
-              J’ai lu le <Link href="/guide" target="_blank" className="text-blue underline">guide du participant</Link> et je m’engage à le respecter, moi et mes accompagnateurs. Aucun remboursement après la pratique. Aucune substitution de pilote.
+              J’ai lu le <button type="button" onClick={(e) => { e.preventDefault(); setGuideOuvert(true); }} className="text-blue underline">guide du participant</button> et je m’engage à le respecter, moi et mes accompagnateurs. Aucun remboursement après la pratique. Aucune substitution de pilote.
             </Case>
             <p className="text-xs text-mute">Tes renseignements sont traités selon notre <Link href="/confidentialite" target="_blank" className="underline">politique de confidentialité</Link>.</p>
           </div>
@@ -319,6 +341,27 @@ export default function Formulaire({ categories, compatibles, dateCourse, apercu
           </button>
         )}
       </div>
+      {guideOuvert && (
+        <div role="dialog" aria-modal="true" aria-label="Guide du participant" className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3" onClick={() => setGuideOuvert(false)}>
+          <div className="flex max-h-[90vh] w-full max-w-3xl flex-col rounded-xl bg-bg" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between border-b border-line p-3">
+              <h2 className="font-semibold">Guide du participant</h2>
+              <button type="button" onClick={() => setGuideOuvert(false)} className="rounded-lg bg-blue px-3 py-1.5 text-sm font-semibold text-white">Fermer et revenir</button>
+            </div>
+            <div className="overflow-auto p-4">
+              {GUIDE.map(([id, titre, html]) => (
+                <section key={id} className="contenu mb-4 rounded-xl border border-line bg-card p-4">
+                  <h3 className="mb-2 text-lg font-semibold">{titre}</h3>
+                  <div dangerouslySetInnerHTML={{ __html: html }} />
+                </section>
+              ))}
+            </div>
+            <div className="border-t border-line p-3 text-right">
+              <button type="button" onClick={() => { setGuide(true); setGuideOuvert(false); }} className="rounded-lg bg-blue px-4 py-2 text-sm font-semibold text-white">J’ai lu le guide</button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
