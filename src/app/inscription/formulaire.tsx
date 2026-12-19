@@ -199,7 +199,10 @@ export default function Formulaire({ categories, compatibles, dateCourse, apercu
               <Champ label="Commanditaire" facultatif value={p.commanditaire} onChange={set("commanditaire")} />
               <input type="text" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" value={piege} onChange={(e) => setPiege(e.target.value)} />
             </div>
-            {a !== null && a >= 3 && (
+            {a !== null && (a < 3 || a >= 100) && (
+              <Message type="erreur">Vérifie la date de naissance : le pilote doit avoir entre 3 et 99 ans le jour de la course.</Message>
+            )}
+            {a !== null && a >= 3 && a < 100 && (
               <Message type={mineur ? "alerte" : "info"}>
                 {mineur
                   ? `Pilote mineur (${a} ans le jour de la course) : un parent ou tuteur devra aussi signer la décharge.`
