@@ -124,6 +124,15 @@ export default function Formulaire({ categories, compatibles, dateCourse, apercu
     setNumeros((n) => ({ ...n, [c.id]: v }));
   }
 
+  function choisirGrille(c: Cat, n: string, el: HTMLElement) {
+    setErreur("");
+    // Referme le tableau pour que le numéro choisi et la confirmation soient bien visibles.
+    const d = el.closest("details");
+    if (d) { d.open = false; d.parentElement?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+    setNumeros((x) => ({ ...x, [c.id]: n }));
+    setEssai((x) => ({ ...x, [c.id]: n }));
+  }
+
   function envoyer() {
     setErreur("");
     demarrer(async () => {
@@ -263,7 +272,8 @@ export default function Formulaire({ categories, compatibles, dateCourse, apercu
                     </div>
                   )}
                   <div className="mt-3 flex flex-wrap items-end gap-2">
-                    <button type="button" onClick={() => setNumeros((n) => ({ ...n, [c.id]: null }))} className="rounded-lg bg-blue px-3 py-2 text-sm font-semibold text-white">
+                    <button type="button" onClick={() => setNumeros((n) => ({ ...n, [c.id]: null }))} className={`rounded-lg px-3 py-2 text-sm font-semibold ${c.id in numeros && !cur ? "bg-blue text-white" : "border border-blue text-blue"}`}>
+                      {c.id in numeros && !cur ? "✓ " : ""}
                       Attribuer automatiquement
                     </button>
                     <span className="text-sm text-mute">ou</span>
@@ -273,7 +283,7 @@ export default function Formulaire({ categories, compatibles, dateCourse, apercu
                     <button type="button" onClick={() => verifier(c)} className="rounded-lg border border-line px-3 py-2 text-sm">Vérifier et réserver</button>
                   </div>
                   <details className="mt-3 text-sm">
-                    <summary className="cursor-pointer text-mute">Voir les numéros libres par plage</summary>
+                    <summary className="cursor-pointer text-mute">Voir les numéros libres par plage <span className="text-xs">(touche un numéro pour le choisir)</span></summary>
                     <div className="my-2 flex flex-wrap gap-1">
                       {Array.from({ length: 10 }, (_, k) => (
                         <button type="button" key={k} onClick={() => setPlage({ ...plage, [c.id]: k })} className={`rounded px-2 py-1 text-xs ${pg === k ? "bg-blue text-white" : "border border-line"}`}>{k * 100}–{k * 100 + 99}</button>
@@ -281,11 +291,16 @@ export default function Formulaire({ categories, compatibles, dateCourse, apercu
                     </div>
                     <div className="grid grid-cols-10 gap-1">
                       {Array.from({ length: 100 }, (_, i) => String(pg * 100 + i)).map((n) => (
-                        <button type="button" key={n} disabled={!ps || ps.has(n)} onClick={() => setNumeros((x) => ({ ...x, [c.id]: n }))}
-                          className={`rounded py-1 text-xs ${cur === n ? "bg-blue text-white" : "border border-line"} disabled:opacity-25`}>{n}</button>
+                        <button type="button" key={n} disabled={!ps || ps.has(n)} onClick={(e) => choisirGrille(c, n, e.currentTarget)}
+                          className={`rounded py-1.5 text-xs ${cur === n ? "bg-blue font-bold text-white" : "border border-line"} disabled:border-transparent disabled:line-through disabled:opacity-25`}>{n}</button>
                       ))}
                     </div>
                   </details>
+                  {c.id in numeros && (
+                    <p className="mt-3 rounded-lg bg-blue/10 px-3 py-2 text-sm">
+                      ✓ Numéro {cur ? <b>#{cur}</b> : <>automatique{libre ? <> (prévu : <b>#{libre}</b>)</> : null}</>} retenu pour {c.nom}.
+                    </p>
+                  )}
                 </div>
               );
             })}
